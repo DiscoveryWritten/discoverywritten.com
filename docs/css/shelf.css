@@ -1,0 +1,85 @@
+/* Shelf pages: a project page (projects.css) with a live stage and an offer.
+ * Same paper panel, same hard black rules. */
+
+body.project .stage {
+  margin: 0 0 var(--space-5);
+}
+body.project .stage iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: var(--rule) solid var(--border);
+  background: #0b0b0b;
+}
+body.project .stage .drive {
+  display: flex;
+  margin-top: var(--space-3);
+}
+body.project .stage input,
+body.project .stage button {
+  font: inherit;
+  font-size: var(--mono-small);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  border: var(--rule) solid var(--border);
+  border-radius: var(--radius-none);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  color: var(--text-strong);
+}
+body.project .stage input { flex: 1; min-width: 0; border-right: 0; }
+body.project .stage button { cursor: pointer; }
+body.project .stage button:hover { background: var(--chip); color: var(--chip-ink); }
+body.project .stage figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--mono-caption);
+  color: var(--text-muted);
+}
+
+body.project .offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: var(--rule) solid var(--border);
+}
+body.project .offer h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--display-3);
+  color: var(--text-strong);
+}
+body.project .offer .price {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--display-3);
+  color: var(--text-strong);
+}
+body.project .offer .terms {
+  grid-column: 1 / -1;
+  margin: var(--space-3) 0;
+  padding-left: 1.2em;
+  font-size: var(--mono-small);
+}
+/* Stipulations are written later; the placeholder lives here. */
+body.project .offer .terms:empty { padding: 0; min-height: 1.5rem; }
+body.project .offer .terms:empty::before { content: "\2026"; color: var(--text-muted); }
+body.project .offer .buy {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: var(--space-3) var(--space-5);
+  background: var(--chip);
+  color: var(--chip-ink);
+  text-decoration: none;
+  font-size: var(--mono-small);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+body.project .offer .buy[aria-disabled="true"] {
+  background: none;
+  color: var(--text-muted);
+  border: var(--rule) dashed var(--border-faint);
+  cursor: default;
+}

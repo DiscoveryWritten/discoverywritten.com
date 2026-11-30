@@ -1,0 +1,114 @@
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Stagecraft</title>
+  <link rel="stylesheet" href="css/site.css?v=20261130">
+  <link rel="stylesheet" href="css/sub-pages.css?v=20260823">
+  <link rel="stylesheet" href="css/showcase.css?v=20260901">
+  <link rel="stylesheet" href="assets/ds/colors.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/typography.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/spacing.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/fonts.css?v=20260823">
+  <link rel="stylesheet" href="css/projects.css?v=20261130">
+  <link rel="stylesheet" href="css/shelf.css?v=20261130">
+  <meta name="viewport" content="width=device-width, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <!-- The stage is the real product, framed from its own subdomain. frame-src
+       names it; localhost is there so the probe can be worked on locally. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="
+    default-src 'self';
+    base-uri 'none';
+    script-src 'self';
+    frame-src https://stagecraft.discoverywritten.com http://localhost:8091;
+    img-src 'self'">
+  <link rel="icon" type="image/png" href="img/favicon.128.png" sizes="128x128">
+  <link rel="apple-touch-icon" href="img/favicon.128.png" sizes="128x128">
+  <script src="js/copyright.js?v=20260823"></script>
+</head>
+<body class="showcase project stagecraft">
+  <div id="bg">
+    <div id="dark"></div>
+
+    <div id="title-stack" role="banner" aria-label="Project title">
+      <div id="home-link">
+        <a href="./" class="brand-font" aria-label="Home link and logo">discovery Written</a>
+      </div>
+      <h1 id="title-stroke" inert>Stagecraft</h1>
+      <h1 id="title" aria-describe="Title:">Stagecraft</h1>
+    </div>
+
+    <div class="pair">
+      <h2 class="brand-font h-text-version">On the shelf</h2>
+      <h2 class="brand-font h-audio-version"></h2>
+    </div>
+
+    <div class="pair links media">
+      <nav id="chapters-control" aria-label="Sections">
+        <div class="tabs" role="list" aria-label="Sections"></div>
+      </nav>
+      <div id="music-control" class="group-label" role="list" aria-label="Elsewhere">
+        <a role="list-item" href="https://stagecraft.discoverywritten.com" rel="noopener" title="Visit Stagecraft">
+          <img alt="Stagecraft mark" src="img/mini-stagecraft.svg" width="45" />
+          <span>Visit</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="scroll-top"></div>
+
+    <div id="showcase">
+      <div id="content" class="content">
+        <div class="feature">
+          <img src="img/mini-stagecraft.svg" width="88" height="88" alt="Stagecraft mark" />
+        </div>
+        <p class="tagline">Do less for Fashion.</p>
+
+        <!-- THE STAGE. A real component, live from stagecraft.discoverywritten.com,
+             driven from here over postMessage (js/stage.js; the protocol is
+             written at the top of stagecraft's docs/play/text/index.html).
+             data-local is used instead when this page is served from localhost. -->
+        <figure class="stage" data-component="text-path">
+          <iframe id="stage"
+            src="https://stagecraft.discoverywritten.com/play/text/"
+            data-local="http://localhost:8091/play/text/"
+            title="Stagecraft text-path, live" loading="lazy"
+            sandbox="allow-scripts allow-same-origin"></iframe>
+          <form class="drive" id="drive" autocomplete="off">
+            <label for="word" class="sr-only">A word to animate</label>
+            <input id="word" name="word" maxlength="24" value="ANTIBODY" pattern="[A-Za-z ]{1,24}" />
+            <button type="submit">Play</button>
+          </form>
+          <figcaption id="stage-status" role="status">connecting…</figcaption>
+        </figure>
+
+        <!-- Words go here. Empty on purpose; css draws the placeholder. -->
+        <p class="note"></p>
+
+        <!-- THE OFFER. One atomic thing at one price. data-pay is the checkout
+             link (a Stripe Payment Link, or a Ko-fi shop item). Empty means the
+             button shows but says it is not open yet. When set, the word on
+             the stage goes along as client_reference_id so the order carries
+             what was asked for. -->
+        <section class="offer" aria-label="Buy">
+          <h3>Text animation</h3>
+          <p class="price">$5</p>
+          <ul class="terms"></ul>
+          <a class="buy" id="buy" data-pay="" href="#" aria-disabled="true">Not open yet</a>
+        </section>
+
+        <p class="visit">
+          <a href="https://stagecraft.discoverywritten.com" rel="noopener">Visit</a>
+          <span class="host">stagecraft.discoverywritten.com</span>
+        </p>
+
+        <div id="footer" role="contentinfo" aria-label="Copyright">
+          <div><img src="img/favicon.128.png" width="48" alt="Discovery Written" /></div>
+          <div>&copy; <span class="copyright-year">2026</span> Discovery Written, LLC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/stage.js?v=20261130"></script>
+</body>
+</html>
