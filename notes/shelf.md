@@ -30,10 +30,7 @@ piece that could earn a tile.
 | zero-fall-challenge, bedshock | the Bedrock pack as a download | pay what you want |
 | Stagecraft, again | more components, each its own tile on one page | the library she asked for: one `.stagecraft` folder per item |
 
-## Intake, when an order needs more than a word
+## Orders, payment, video, the tab
 
-The pattern already settled on: a Cloudflare Worker whose only job is to write to an R2
-bucket, and the station is the only other thing allowed to talk to it. The station drains
-R2. Nothing is submitted anywhere except where it had to be held first. Not built. The
-text animation does not need it yet, because the word travels with the payment as
-`client_reference_id`.
+See [`payments.md`](payments.md): where a payment takes place, the working list, the video
+tier that spends a partner's credits, and the tab model.
