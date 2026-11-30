@@ -296,3 +296,13 @@ a:hover {
   line-height: 1.15;
   text-align: left;
 }
+
+/* The shelf row: things for sale. .pro is #27364f and .media #4f274f; this is
+   the third permutation of the same channels, #4f3627, so it keeps the bands'
+   weight and reads warm -- trade, not status. */
+.shelf {
+  border: 0;
+  border-bottom: 2px solid #4f3627;
+  border-top: 2px solid #4f362740;
+  background-color: #4f3627d5;
+}

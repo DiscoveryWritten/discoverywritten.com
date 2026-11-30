@@ -1,1 +1,41 @@
-no draft yet - replace this file: line 1 becomes the PR title, the rest the body
+Shelf: take NCCV off, put Stagecraft on with a live stage and a $5 button
+
+NCCV comes off the site. Anecdote and FC Public Media stay in the projects row. A new
+row, the **shelf**, holds things that can be bought, and its first tile is Stagecraft.
+
+## What changed
+
+- **NCCV removed.** `nccv.html`, its mini, its chip colour. `_redirects` sends
+  `/nccv.html` and `/nccv` home with a 301 so old links don't 404.
+- **Shelf row** on the home page, between projects and records. Its band is
+  `#4f3627`, the third permutation of the channels the `.pro` and `.media` bands
+  already use, so it reads warm without adding a new hue.
+- **`stagecraft.html`**, a project page with two new parts (`css/shelf.css`):
+  - **the stage**: `stagecraft.discoverywritten.com/play/text/` in a frame, driven from
+    here over `postMessage` by `js/stage.js`. Type a word, press Play, and the real
+    component redraws it. Refusals come back by name (`text: A–Z and spaces…`).
+  - **the offer**: Text animation, $5, an empty stipulations list (css draws a
+    placeholder), and a button. The button's checkout link lives in `data-pay`. While
+    that's empty the button reads *Not open yet* and does nothing. Once it's set, the
+    word on the stage is sent with the checkout as `client_reference_id`, so the order
+    carries what was asked for.
+- **The mark** (`img/mini-stagecraft.svg`) was drawn by the component itself:
+  `tools/component get components/text-path svg`, cropped.
+- `notes/shelf.md`: the rule for a tile, what's on the shelf, what's nominated, and
+  the R2 intake pattern for when an order needs more than one word.
+- CSP on the new page: `frame-src` names the stagecraft subdomain (and localhost:8091
+  for local work). `script-src 'self'`.
+
+## Merge qualifications
+
+- [x] NCCV is gone from every page and stylesheet; old URLs redirect home
+- [x] home page renders with the shelf row (desktop and 375px)
+- [x] stage handshake, set, play and refusal all checked locally against stagecraft's play page
+- [x] no horizontal overflow at 375px
+- [ ] **stagecraft's `components/dot-stagecraft` PR merges and deploys first.** Until
+      `/play/text/` is live, the stage says *the stage did not answer*. That's honest,
+      but it's a broken-looking tile.
+- [ ] `data-pay` gets a real link: a Stripe Payment Link (add a custom field or rely on
+      `client_reference_id`), or a Ko-fi shop item. Until then the button is there and
+      says it isn't open.
+- [ ] stipulations written into `.offer .terms`
