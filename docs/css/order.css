@@ -1,0 +1,9 @@
+/* /order: one readable column over the site background. */
+body.order main { max-width: 38rem; margin: 2rem auto; padding: 1.5rem; color: #ece6f2;
+  background: rgba(20, 16, 28, .72); border-radius: .5rem; line-height: 1.5; }
+body.order h1, body.order h2 { color: #fff; text-align: left; }
+body.order a { color: #d9c2ff; }
+body.order code { word-break: break-all; }
+body.order #order-timeline, body.order #order-items { padding-left: 1.25rem; }
+body.order #order-pick label { display: block; margin: .25rem 0; }
+body.order #order-pick button { margin-top: .5rem; padding: .4rem .9rem; font: inherit; cursor: pointer; }

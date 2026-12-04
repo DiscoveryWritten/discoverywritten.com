@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/ds/typography.css?v=20260823">
   <link rel="stylesheet" href="assets/ds/spacing.css?v=20260823">
   <link rel="stylesheet" href="assets/ds/fonts.css?v=20260823">
+  <link rel="stylesheet" href="css/order.css?v=20261204">
   <meta name="viewport" content="width=device-width, viewport-fit=cover" />
   <meta name="robots" content="noindex" />
   <meta http-equiv="Content-Security-Policy"
@@ -16,19 +17,28 @@
   <link rel="icon" type="image/png" href="img/favicon.128.png" sizes="128x128">
 </head>
 <body class="order">
-  <!-- Stripe's Payment Link redirects here with ?s={CHECKOUT_SESSION_ID}.
-       The session id is the order id. Until the station posts status for it,
-       this page only confirms the payment and shows the id; delivery is by
-       hand, from the Stripe dashboard. -->
+  <!-- Stripe's Payment Link redirects here with ?s={CHECKOUT_SESSION_ID}. The session id is
+       the order id. js/order.js asks /api/order/<id> for the status the station publishes, and
+       falls back to the plain paid message when that is not reachable. -->
   <main>
     <p><a href="./" class="brand-font">discovery Written</a></p>
     <h1>Thank you</h1>
     <p id="order-paid" hidden>Your payment went through. Your order is
-      <code id="order-id"></code>. What you ordered arrives by email, from a
-      person, usually within a day. Keep the order number in case you need
-      to ask about it.</p>
+      <code id="order-id"></code>. What you ordered arrives by email, and this page
+      follows it as it is made. Keep this link.</p>
     <p id="order-none">There is no order number on this link. If you just
       paid, check the email Stripe sent you for your receipt.</p>
+    <section id="order-live" hidden aria-live="polite">
+      <h2 id="order-title"></h2>
+      <p id="order-says"></p>
+      <ol id="order-timeline"></ol>
+      <ul id="order-items"></ul>
+      <form id="order-pick" hidden>
+        <p>Pick the drafts you want finished, then pay for those.</p>
+        <div id="order-pick-boxes"></div>
+        <button type="submit">Finish these</button>
+      </form>
+    </section>
   </main>
   <script src="js/order.js"></script>
 </body>
