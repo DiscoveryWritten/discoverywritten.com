@@ -89,6 +89,11 @@ What makes it hold:
 
 **Not for anything that spends partner credits.** Those are pay-first, always.
 
+## Built
+
+The lifecycle above is `trade/` (see its README): the station CLI, the `/api/order` reader,
+and one-shot, n-shot and pick orders.
+
 ## To be written
 
 - *(more payment notes coming)*
