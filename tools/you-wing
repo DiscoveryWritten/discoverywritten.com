@@ -15,9 +15,42 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENG = os.path.join(ROOT, ".you-engine")
-PAGES = ["index.html", "404.html", "mounts.txt", "account", "bottle", "bottles", "frame", "probe",
-         "register", "staff", "team", "vault", "anecdote.channel"]
+PAGES = ["index.html", "404.html", "mounts.txt", "sw.js", "account", "bottle", "bottles", "frame", "hold",
+         "probe", "register", "staff", "team", "vault", "anecdote.channel"]
 IGNORE = ("*.test.mjs", "*.mjs.map", "node_modules", ".git")
+FILES = ".well-known/trade-node-files.json"
+# What Pages serves each extension as (wrangler's table). The phone holds and deploys from FILES, as
+# trade-node's bin/trade writes it; this is the same list, so /hold/ works on a wing deployed from here.
+TYPES = {"html": "text/html", "css": "text/css", "js": "application/javascript", "mjs": "application/javascript",
+         "json": "application/json", "txt": "text/plain", "svg": "image/svg+xml", "png": "image/png",
+         "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif", "webp": "image/webp",
+         "ico": "image/vnd.microsoft.icon", "xml": "application/xml", "md": "text/markdown", "yml": "text/yaml",
+         "yaml": "text/yaml", "wasm": "application/wasm", "woff": "font/woff", "woff2": "font/woff2",
+         "webmanifest": "application/manifest+json", "pdf": "application/pdf", "map": "application/json"}
+EXTRAS = ("_headers", "_redirects")
+
+
+def file_list(out):
+    """Every served file with its sha256 and type, plus _headers and _redirects as text (Pages reads
+    them at deploy and never serves them, so a phone could not fetch them back)."""
+    import hashlib
+    files, extras = {}, {}
+    for d, dirs, names in os.walk(out):
+        dirs.sort()
+        for n in sorted(names):
+            full = os.path.join(d, n)
+            rel = os.path.relpath(full, out).replace(os.sep, "/")
+            if rel == FILES:
+                continue
+            data = open(full, "rb").read()
+            if rel in EXTRAS:
+                extras[rel] = data.decode()
+                continue
+            ext = n.rsplit(".", 1)[-1].lower() if "." in n else ""
+            files["/" + rel] = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
+                                "type": TYPES.get(ext, "application/octet-stream")}
+    body = {"version": 1, "stamp": "/.well-known/trade-node.json", "files": files, "extras": extras}
+    open(os.path.join(out, FILES), "w").write(json.dumps(body, indent=1, sort_keys=True) + "\n")
 
 
 def answers():
@@ -63,6 +96,7 @@ def main(out):
     open(os.path.join(out, ".well-known", "trade-node.json"), "w").write(json.dumps(
         {"name": "you", "role": "wing", "source": ".you-engine", "commit": engine,
          "deployed-by": "discoverywritten.com (stopgap)"}, indent=2) + "\n")
+    file_list(out)
     return subprocess.run([os.path.join(ENG, "bin", "verify"), out]).returncode
 
 
