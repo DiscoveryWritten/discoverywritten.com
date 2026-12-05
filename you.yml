@@ -1,0 +1,29 @@
+# you.yml — this node's answer for the engine at `.you-engine`. Shape and comments are in
+# `.you-engine/you.example.yml`; only the answers live here. `tools/you-wing` reads it, until trade-node takes the deploy over.
+
+version: 1
+id: you
+name: "you — the control point"
+
+# THE CONTROL POINT'S ORIGIN, AND THEREFORE THE RP ID. Decide-once: a WebAuthn credential bakes this
+# in at creation and cannot be migrated, so changing it means every holder enrols again.
+url: "https://you.discoverywritten.com"
+
+# The Cloudflare Pages project this node publishes that origin from.
+project: "you-discoverywritten"
+
+# The branch whose HEAD is the payload. Force-pushed: one commit, no history, and killing it revokes
+# everything at once.
+branch: you                          # the wing the engine packages, addressable in isolation
+
+# A secure-context origin for PROBING `prf` only. Never mint a credential here that anyone keeps —
+# it binds to the wrong RP ID.
+probe_origin: "https://station.opaleye-beaufort.ts.net"
+
+# ------------------------------------------------------------------- the arrangement --
+# Who may open a sealed bottle. One age recipient per line, written by a person at first contact;
+# no request adds one. Removing a line and republishing is revocation.
+recipients: []
+
+# The index of channels this control point answers for. Empty is a true answer.
+channels: []

@@ -1,3 +1,6 @@
 [submodule ".advocate-engine"]
 	path = .advocate-engine
 	url = https://github.com/FCCN-ANTIBODY/advocate.anecdote.channel
+[submodule ".you-engine"]
+	path = .you-engine
+	url = https://github.com/FCCN-ANTIBODY/you.anecdote.channel.git
