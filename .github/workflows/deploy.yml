@@ -51,7 +51,10 @@ jobs:
         run: tools/you-wing out/you
       - name: Which Pages project
         id: you
-        run: echo "project=$(sed -n 's/^project: *"\{0,1\}\([^"]*\)"\{0,1\}.*/\1/p' you.yml)" >> "$GITHUB_OUTPUT"
+        run: |
+          project=$(grep -E '^project:' you.yml | cut -d'"' -f2)
+          test -n "$project"
+          echo "project=$project" >> "$GITHUB_OUTPUT"
       - name: Publish out/you to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
