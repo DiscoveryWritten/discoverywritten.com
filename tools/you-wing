@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""you-wing — compose you.discoverywritten.com from .you-engine and you.yml into an output folder.
+
+    tools/you-wing <out>    pages + answers + headers, then the engine's own bin/verify over <out>
+
+A STOPGAP. trade-node's bin/trade does this job and will own it; it lives here only so the deploy
+that already works from a phone (this repository's workflow) can publish the control point too.
+Delete it, the .you-engine submodule and you.yml when trade-node deploys the wing.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENG = os.path.join(ROOT, ".you-engine")
+PAGES = ["index.html", "404.html", "mounts.txt", "account", "bottle", "bottles", "frame", "probe",
+         "register", "staff", "team", "vault", "anecdote.channel"]
+IGNORE = ("*.test.mjs", "*.mjs.map", "node_modules", ".git")
+
+
+def answers():
+    out = {}
+    for raw in open(os.path.join(ROOT, "you.yml")):
+        line = raw.split("#")[0].rstrip()
+        if not line.strip() or ":" not in line or line[:1].isspace():
+            continue
+        k, v = line.split(":", 1)
+        v = v.strip()
+        out[k.strip()] = [] if v == "[]" else v.strip("\"'")
+    return out
+
+
+def main(out):
+    a = answers()
+    host = a["url"].split("://", 1)[1].split("/")[0]
+    apex = ".".join(host.split(".")[-2:])
+    subprocess.run([os.path.join(ENG, "bin", "mount")], cwd=ENG, check=True)
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    for rel in PAGES:
+        src = os.path.join(ENG, rel)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(out, rel), ignore=shutil.ignore_patterns(*IGNORE))
+        elif os.path.exists(src):
+            shutil.copy2(src, os.path.join(out, rel))
+    shutil.copy2(os.path.join(ROOT, "you.yml"), os.path.join(out, "you.yml"))
+    open(os.path.join(out, "channels.json"), "w").write(json.dumps(
+        {"version": 1, "channels": a.get("channels") or []}, indent=2) + "\n")
+    open(os.path.join(out, "recipients.txt"), "w").write(
+        "# From you.yml. Who may open a sealed bottle; a person writes these lines.\n"
+        + "".join("%s\n" % r for r in (a.get("recipients") or [])))
+    open(os.path.join(out, "_headers"), "w").write(
+        "/*\n  Cache-Control: public, max-age=0, must-revalidate\n"
+        "/frame/*\n  Content-Security-Policy: frame-ancestors https://%s https://*.%s\n" % (apex, apex))
+    open(os.path.join(out, "_redirects"), "w").write(
+        "/assets/*   /anecdote.channel/assets/:splat   200\n"
+        "/icon.svg   /anecdote.channel/icon.svg        200\n")
+    engine = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ENG, capture_output=True, text=True).stdout.strip()
+    os.makedirs(os.path.join(out, ".well-known"), exist_ok=True)
+    open(os.path.join(out, ".well-known", "trade-node.json"), "w").write(json.dumps(
+        {"name": "you", "role": "wing", "source": ".you-engine", "commit": engine,
+         "deployed-by": "discoverywritten.com (stopgap)"}, indent=2) + "\n")
+    return subprocess.run([os.path.join(ENG, "bin", "verify"), out]).returncode
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__.strip().split("\n\n")[1])
+    sys.exit(main(os.path.abspath(sys.argv[1])))

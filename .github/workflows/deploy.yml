@@ -36,3 +36,25 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy docs --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+
+  # The control point, you.discoverywritten.com, from .you-engine + you.yml. A STOPGAP: it uses the
+  # same two secrets as the site, and moves to DiscoveryWritten/trade-node when that repository can
+  # deploy. Its Pages project is the one you.yml names.
+  you:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true          # not recursive: .you-engine/bin/mount fills its own mount sparsely
+      - run: sudo apt-get install -y -q zsh
+      - name: Compose and verify the you wing
+        run: tools/you-wing out/you
+      - name: Which Pages project
+        id: you
+        run: echo "project=$(sed -n 's/^project: *"\{0,1\}\([^"]*\)"\{0,1\}.*/\1/p' you.yml)" >> "$GITHUB_OUTPUT"
+      - name: Publish out/you to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out/you --project-name=${{ steps.you.outputs.project }} --branch=main
