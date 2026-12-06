@@ -30,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 500          # tools/bottle carries recent commits, so a reader can check descent
+      - name: Shelve the source as a bottle on its own .well-known (dark mode reads it)
+        run: tools/bottle docs
       - name: Publish docs/ to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:

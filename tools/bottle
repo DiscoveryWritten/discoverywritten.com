@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""bottle — shelve this site's source on its own .well-known: the pristine bottle dark mode reads.
+
+    tools/bottle <publish-dir>    writes <publish-dir>/.well-known/bottle.json and bottle.pack[.N]
+
+The bottle is one git packfile of the REAL commit being deployed, thin-checked-out to what the site is:
+the commit, its root tree, and docs/ whole (every tree and blob under it). Nothing else at the root is
+carried: those entries stay named in the root tree, by id, and absent, the way a partial clone holds them.
+So the commit id is the one GitHub shows, and a reader that unpacks the bottle checks every object's id
+against its bytes, from the commit down to the last file: the sources exactly as they were. That is
+dark mode: loading the known-good sources, not the network's say-so about them.
+
+Dark mode is also the defence against a hostile takeover of the domain. A phone that holds a bottle
+takes the next one forward only if it passes the rules the HELD bottle carries (.bottle/, at the root,
+carried whole like docs/), the way a pre-receive hook gates a push: whoever holds the domain cannot
+serve a bottle the last good one would refuse. Two things make that checkable. The rules ride inside
+the bottle, sealed by the same commit id. And the bottle carries the commit objects of recent history
+(commits only, no trees), so a reader can see that the new commit descends from the one it holds.
+
+Pages serves no file over 25 MiB, so a pack that large is cut into parts; bottle.json lists them in
+order, and the pack is their concatenation. bottle.json also carries the pack's sha256 and size, so a
+reader can tell a whole download from a cut one before it reads a single object.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "docs"
+CARRY = (SITE, ".bottle")       # carried whole: the site, and the rules a held bottle judges the next one by
+HISTORY = 500                    # commit objects back from HEAD, for "does the new one descend from mine"
+PART = 20 * 1024 * 1024          # under Pages' 25 MiB per-file limit, with room to grow
+
+
+def git(*args, data=None):
+    return subprocess.run(["git", "-C", ROOT, *args], input=data, capture_output=True, check=True).stdout
+
+
+def objects(commit):
+    """The commit, its root tree, then the site's subtree whole. Gitlinks (submodules) are not objects here."""
+    out = [commit, git("rev-parse", commit + "^{tree}").decode().strip()]
+    for line in git("ls-tree", "-r", "-t", commit, "--", *CARRY).decode().splitlines():
+        meta, _path = line.split("\t", 1)
+        _mode, kind, oid = meta.split()
+        if kind in ("tree", "blob"):
+            out.append(oid)
+    history = git("rev-list", "-n", str(HISTORY), commit + "^@", "--").decode().split() if git("cat-file", "-p", commit).find(b"\nparent ") >= 0 else []
+    return out, history
+
+
+def main(publish):
+    commit = git("rev-parse", "HEAD").decode().strip()
+    oids, history = objects(commit)
+    oids = list(dict.fromkeys(oids))                              # a blob that appears twice is one object
+    history = [c for c in dict.fromkeys(history) if c not in oids]
+    pack = git("pack-objects", "--stdout", "-q", data=("\n".join(oids + history) + "\n").encode())
+    wk = os.path.join(publish, ".well-known")
+    os.makedirs(wk, exist_ok=True)
+    for name in os.listdir(wk):                                   # no stale parts from an earlier run
+        if name.startswith("bottle.pack"):
+            os.remove(os.path.join(wk, name))
+    cuts = [pack[i:i + PART] for i in range(0, len(pack), PART)] or [b""]
+    parts = []
+    for n, cut in enumerate(cuts):
+        name = "bottle.pack" if len(cuts) == 1 else "bottle.pack.%d" % (n + 1)
+        with open(os.path.join(wk, name), "wb") as f:
+            f.write(cut)
+        parts.append({"path": "/.well-known/" + name, "bytes": len(cut)})
+    shelf = {
+        "what": "discoverywritten.com bottle/v1",
+        "commit": commit,
+        "tree": oids[1],
+        "site": SITE,
+                "carries": list(CARRY),
+        "objects": len(oids) + len(history),
+        "history": len(history),
+        "pack": {"bytes": len(pack), "sha256": hashlib.sha256(pack).hexdigest(), "parts": parts},
+    }
+    with open(os.path.join(wk, "bottle.json"), "w") as f:
+        json.dump(shelf, f, indent=1)
+        f.write("\n")
+    print("bottle: %s, %d commits of history, %d objects, %.1f MB in %d part(s)" % (commit[:7], len(history), len(oids) + len(history), len(pack) / 1e6, len(parts)))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    main(sys.argv[1])
