@@ -15,7 +15,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENG = os.path.join(ROOT, ".you-engine")
-PAGES = ["index.html", "404.html", "mounts.txt", "sw.js", "account", "bottle", "bottles", "frame", "hold",
+PAGES = ["index.html", "404.html", "mounts.txt", "sw.js", "account", "bottle", "bottles", "dark", "frame", "hold",
          "probe", "register", "staff", "team", "vault", "anecdote.channel"]
 IGNORE = ("*.test.mjs", "*.mjs.map", "node_modules", ".git")
 FILES = ".well-known/trade-node-files.json"
