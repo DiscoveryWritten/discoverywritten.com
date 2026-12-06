@@ -84,33 +84,52 @@ body.project .offer .buy[aria-disabled="true"] {
   cursor: default;
 }
 
-/* A map stage: the collapsed preview and the roles, until the explorer is framed. */
-body.project .stage.map {
-  display: grid;
-  gap: var(--space-4);
+/* Story Maps: a catalog to search, one config, the offer. */
+body.project .stage.maps .find { display: flex; margin: 0; }
+body.project .stage .want { min-height: 1.5em; margin: var(--space-2) 0; font-size: var(--mono-caption); color: var(--text-muted); }
+body.project .stage .map-list { display: grid; gap: var(--space-3); }
+body.project .stage .map-card,
+body.project .stage.config {
   padding: var(--space-4) var(--space-5);
   border: var(--rule) solid var(--border);
 }
-body.project .stage.map h3 {
+body.project .stage .map-card.on { outline: var(--rule) solid var(--chip); outline-offset: 3px; }
+body.project .stage h3 {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--display-3);
   color: var(--text-strong);
 }
-body.project .stage.map .genre,
-body.project .stage.map .cast-head {
+body.project .stage .genre,
+body.project .stage legend {
   margin: 0 0 var(--space-2);
+  padding: 0;
   font-size: var(--mono-caption);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: var(--text-muted);
 }
-body.project .stage.map .preview { margin: 0; padding-left: 1.2em; font-size: var(--mono-small); }
-body.project .stage.map .cast { display: grid; gap: var(--space-2); }
-body.project .stage.map .cast label {
+body.project .stage .preview { margin: 0; padding-left: 1.2em; font-size: var(--mono-small); }
+body.project .stage .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
+body.project .stage button.chip,
+body.project .stage button.more { font-size: var(--mono-caption); padding: var(--space-1) var(--space-2); text-transform: none; letter-spacing: 0; }
+body.project .stage fieldset { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; border: 0; }
+body.project .stage fieldset label {
   display: grid;
   grid-template-columns: 9em 1fr;
   align-items: center;
   font-size: var(--mono-small);
 }
-body.project .stage.map .cast input { border-right: var(--rule) solid var(--border); }
+body.project .stage fieldset input { border-right: var(--rule) solid var(--border); text-transform: none; letter-spacing: 0; }
+body.project .stage select {
+  font: inherit;
+  font-size: var(--mono-small);
+  border: var(--rule) solid var(--border);
+  border-radius: var(--radius-none);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  color: var(--text-strong);
+}
+body.project .stage .tier { margin: 0; font-size: var(--mono-caption); color: var(--text-muted); }
+body.project .stage .ref { margin: var(--space-4) 0 0; font-size: var(--mono-caption); color: var(--text-muted); overflow-wrap: anywhere; }
+body.project .stage .ref.bad { color: var(--text-strong); }

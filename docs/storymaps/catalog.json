@@ -1,0 +1,31 @@
+{
+  "schema": "storymaps-catalog/1",
+  "note": "The maps a buyer can pick, in the order the shelf shows them. Only status live is sellable. Map ids, role ids, axis ids and the order of roles, axes and options are part of every order reference (sm1), so append, never reorder or rename. Retire a map with status retired instead of deleting it.",
+  "maps": [
+    {
+      "id": "low-toll",
+      "title": "The Low Toll",
+      "genre": "River-town mystery",
+      "status": "live",
+      "archetypes": ["mystery", "missing person", "ticking clock", "small town", "rival suspects", "disaster"],
+      "preview": [
+        "A bridge town, a missing keeper, a flood two days out.",
+        "Someone profits if the bridge falls before the crest.",
+        "Investigate, bargain or evacuate: the river does not wait."
+      ],
+      "roles": [
+        { "id": "investigator", "label": "Investigator", "required": true },
+        { "id": "claimant", "label": "Claimant", "required": true },
+        { "id": "ferry-master", "label": "Ferry-master", "required": true },
+        { "id": "keepers-kin", "label": "Keeper's kin", "required": false },
+        { "id": "magistrate", "label": "Magistrate", "required": false }
+      ],
+      "axes": [
+        { "id": "culprit", "label": "Who did it", "options": ["The claimant", "The ferry-master", "The keeper faked it"] },
+        { "id": "river", "label": "The river", "options": ["A natural flood", "Something under the water"] },
+        { "id": "town", "label": "The town", "options": ["Grateful", "Resentful"] }
+      ],
+      "files": { "outline": "low-toll.md", "rulebook": "low-toll.rulebook.json" }
+    }
+  ]
+}
