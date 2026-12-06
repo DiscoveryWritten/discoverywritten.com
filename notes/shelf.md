@@ -24,7 +24,7 @@ piece that could earn a tile.
 
 | project | smallest sellable piece | notes |
 |---|---|---|
-| fighter | the offline editor as a download | needs a build someone else can open |
+| fighter | the offline editor as a download | needs a build someone else can open; draft page `fighter.html` (no stage, no offer), its background a live minimap of its own source (`js/minimap.js`) |
 | artist-lockers | the bot, installed on one server | a monthly price, not a one-off |
 | reservations | one hosted booking page | stage could be a live demo calendar |
 | zero-fall-challenge, bedshock | the Bedrock pack as a download | pay what you want |
