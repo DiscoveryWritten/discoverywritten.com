@@ -42,6 +42,11 @@ export const OFFERS = [
   //   paymentLink: 'plink_…', ref: 'wisp__',
   //   pick: { paymentLink: 'plink_…', url: 'https://buy.stripe.com/…' },  // price per finished pick
   // },
+  // {
+  //   id: 'storymaps/three-up', title: 'Three outline attempts', kind: 'n-shot', shots: 3,
+  //   paymentLink: 'plink_…', ref: 'storymap__',          // storymap__<map>__<role>-<Name>__…
+  //   pick: { paymentLink: 'plink_…', url: 'https://buy.stripe.com/…' },  // price per finished map
+  // },
 ];
 
 const PICK = /^pick__(cs_(?:live|test)_[A-Za-z0-9]+)__([A-Za-z0-9-]+)$/;

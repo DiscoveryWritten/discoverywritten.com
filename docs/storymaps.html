@@ -1,0 +1,108 @@
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Story Maps</title>
+  <link rel="stylesheet" href="css/site.css?v=20261130">
+  <link rel="stylesheet" href="css/sub-pages.css?v=20260823">
+  <link rel="stylesheet" href="css/showcase.css?v=20260901">
+  <link rel="stylesheet" href="assets/ds/colors.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/typography.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/spacing.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/fonts.css?v=20260823">
+  <link rel="stylesheet" href="css/projects.css?v=20261130">
+  <link rel="stylesheet" href="css/shelf.css?v=20261206">
+  <meta name="viewport" content="width=device-width, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <!-- No frame yet: the map explorer (trade-node story-maps/play.html) has no
+       public host. When it gets one, its origin goes in frame-src. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="
+    default-src 'self';
+    base-uri 'none';
+    script-src 'self';
+    img-src 'self'">
+  <link rel="icon" type="image/png" href="img/favicon.128.png" sizes="128x128">
+  <link rel="apple-touch-icon" href="img/favicon.128.png" sizes="128x128">
+  <script src="js/copyright.js?v=20260823"></script>
+</head>
+<body class="showcase project storymaps">
+  <div id="bg">
+    <div id="dark"></div>
+
+    <div id="title-stack" role="banner" aria-label="Project title">
+      <div id="home-link">
+        <a href="./" class="brand-font" aria-label="Home link and logo">discovery Written</a>
+      </div>
+      <h1 id="title-stroke" inert>Story Maps</h1>
+      <h1 id="title" aria-describe="Title:">Story Maps</h1>
+    </div>
+
+    <div class="pair">
+      <h2 class="brand-font h-text-version">On the shelf</h2>
+      <h2 class="brand-font h-audio-version"></h2>
+    </div>
+
+    <div class="pair links media">
+      <nav id="chapters-control" aria-label="Sections">
+        <div class="tabs" role="list" aria-label="Sections"></div>
+      </nav>
+    </div>
+
+    <div id="scroll-top"></div>
+
+    <div id="showcase">
+      <div id="content" class="content">
+        <div class="feature">
+          <img src="img/mini-storymaps.svg" width="88" height="88" alt="Story Maps mark" />
+        </div>
+        <p class="tagline">Your cast. Our river.</p>
+
+        <!-- THE STAGE. Draft: a map's collapsed preview (its Hook section in
+             trade-node story-maps/<map>.md) and its roles, which the buyer fills
+             with their own cast. When play.html has a public host it is framed
+             here instead, the way stagecraft.html frames its stage. -->
+        <figure class="stage map" data-map="low-toll">
+          <div class="map-card">
+            <h3>The Low Toll</h3>
+            <p class="genre">River-town mystery</p>
+            <ul class="preview">
+              <li>A bridge town, a missing keeper, a flood two days out.</li>
+              <li>Someone profits if the bridge falls before the crest.</li>
+              <li>Investigate, bargain or evacuate: the river does not wait.</li>
+            </ul>
+          </div>
+          <form class="cast" id="cast" autocomplete="off">
+            <p class="cast-head">Your cast</p>
+            <label>Investigator <input name="investigator" maxlength="20" pattern="[A-Za-z -]{0,20}" required /></label>
+            <label>Claimant <input name="claimant" maxlength="20" pattern="[A-Za-z -]{0,20}" required /></label>
+            <label>Ferry-master <input name="ferry-master" maxlength="20" pattern="[A-Za-z -]{0,20}" required /></label>
+            <label>Keeper's kin<input name="keepers-kin" placeholder="optional" maxlength="20" pattern="[A-Za-z -]{0,20}" /></label>
+            <label>Magistrate<input name="magistrate" placeholder="optional" maxlength="20" pattern="[A-Za-z -]{0,20}" /></label>
+          </form>
+          <figcaption id="stage-status" role="status">Roles, never characters: the map names the parts, your cast plays them.</figcaption>
+        </figure>
+
+        <!-- THE OFFER. An n-shot (trade/offers.mjs): a small price buys several
+             outline attempts against the map (the proofs), each on a different
+             attempt axis. Picks are finished as their own orders. data-pay is
+             empty on purpose: no Payment Link exists yet. -->
+        <section class="offer" aria-label="Buy">
+          <h3>Three outline attempts</h3>
+          <p class="price">$&mdash;</p>
+          <ul class="terms">
+            <li>Three outlines of the map with your cast, each turning a different way (who did it, what the river is, how the town takes it).</li>
+            <li>Pick the ones you want finished. A finished pick comes with its outline, an importable Rulebook, and a link to step through it.</li>
+          </ul>
+          <a class="buy" id="buy" data-pay="" data-ref="storymap__low-toll" href="#" aria-disabled="true">Not open yet</a>
+        </section>
+
+        <div id="footer" role="contentinfo" aria-label="Copyright">
+          <div><img src="img/favicon.128.png" width="48" alt="Discovery Written" /></div>
+          <div>&copy; <span class="copyright-year">2026</span> Discovery Written, LLC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/storymap.js?v=20261206"></script>
+</body>
+</html>
