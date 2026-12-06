@@ -1,0 +1,14 @@
+{
+ "schema": "you.owner/v1",
+ "origin": "https://you.discoverywritten.com",
+ "fingerprint": "MDEUi-MzVf2wCHAFTJjQ8TOZp9x9JTfLROTO3WlLsSU",
+ "credId": "8yB_1D4oX99Mwcy8Ge8DzNXE6XI",
+ "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPST4tcSm_ZUXrL-06-xiaoJwvFnF4G3RxHLO8RtwbaU2UpTU5agxONHmdapj4K3WmqyyyODhClW1BhzewfEIxA",
+ "alg": -7,
+ "proof": [
+  "8yB_1D4oX99Mwcy8Ge8DzNXE6XI",
+  "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibExxM2xmOE1XSUZjUGhSc2V3b09JM0trWE1zcGR4ekZLenhsSFEzVnZNUSIsIm9yaWdpbiI6Imh0dHBzOi8veW91LmRpc2NvdmVyeXdyaXR0ZW4uY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+  "dSZIrMHR3AGeQ2VN5fL7QLkVtHEH421QhOkIUprVT88dAAAAAA",
+  "MEYCIQDQyUbxkcgmPX82v7uBN5R8TNk14B2bcTezje7U-XzzYgIhALml8A346RUtFAVrA3yUmEiQr3fKT3tyUJ3BZo8dJerZ"
+ ]
+}
