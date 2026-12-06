@@ -28,7 +28,7 @@ piece that could earn a tile.
 | artist-lockers | the bot, installed on one server | a monthly price, not a one-off |
 | reservations | one hosted booking page | stage could be a live demo calendar |
 | zero-fall-challenge, bedshock | the Bedrock pack as a download | pay what you want |
-| Story Maps | first public step: a config planner, no shots. Search maps by archetype, cast the roles, pin or leave the twists, save configs on the device under a You passkey (`docs/js/storymap-saves.mjs`, `storymap-config/1`) | the shots offer and `sm1` reference stay in `trade/` for later; `/api/signal` off until SIGNALS is bound |
+| Story Maps | a config planner with favorites and an offline outbox: configs plus shots, sent in one passkey gesture, sealed to the station, worked as jobs (`trade/station/storymaps.mjs`), results sealed to the buyer's passkey | sending off until `docs/storymaps/station.json` has a recipient and BATCHES is bound; no price, Stripe later; `/api/signal` off until SIGNALS is bound |
 | Stagecraft, again | more components, each its own tile on one page | the library she asked for: one `.stagecraft` folder per item |
 
 ## Orders, payment, video, the tab

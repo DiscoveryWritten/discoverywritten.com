@@ -20,6 +20,9 @@ when the site is restarted.
 | `station/stripe.mjs`, `station/r2.mjs`, `station/queue.mjs` | Stripe read, R2 write (SigV4, no SDK), the flat-file queue |
 | `web/order-api.mjs` | The read-only `/api/order/*` handler |
 | `storymap.mjs` | Story Maps: the `sm1` order reference (one config, N shots), shot tiers and prices. `docs/js/storymap-ref.mjs` is a copy the test keeps equal |
+| `web/batch-api.mjs` | `/api/batch`: a buyer's device sends a Story Maps batch, sealed to the station, with a passkey proof over the exact bytes; buyers check status and fetch results sealed to their passkey. Off until the `BATCHES` binding is set |
+| `station/storymaps.mjs` | The Story Maps job queue on the station: `pull`, `list`, `show`, `mark`, `answer` |
+| `vendor/you/` | Pinned age and passkey-proof code from the You control point (`docs/js/vendor/you/` is the browser's copy) |
 | `web/signal-api.mjs` | `POST /api/signal`: anonymous demand signals (search misses, "more like this") to R2 `signals/`, off until the `SIGNALS` binding is set |
 | `test/` | `node --test trade/test/*.test.mjs`: a fake Stripe and a fake R2, end to end |
 
@@ -63,3 +66,29 @@ Then, as you work an order:
    it, and add a lifecycle rule that deletes prefix `out/` after 30 days.
 3. **Pages binding**: Pages project → Settings → Bindings → R2 bucket, variable `TRADE`, bucket
    `dw-trade`. Until it is set, `/api/order` answers 503 and `/order` shows the plain paid message.
+
+## Story Maps jobs
+
+A buyer queues configs in the page's outbox (offline is fine) and sends them in one passkey gesture.
+The page seals the batch to the station's age recipient (`docs/storymaps/station.json`) and posts
+it with a proof from `you.discoverywritten.com` over the batch id and the exact sealed bytes, so R2
+holds ciphertext only:
+
+    R2 inbox/<batch>.age              the sealed batch (configs, shots, optional email, reply key)
+    R2 inbox/<batch>.json             when, which passkey account, size
+    R2 batches/<batch>/status.json    what the buyer's page reads
+    R2 batches/<batch>/out/<file>.age a result, sealed to the buyer's passkey
+
+On the station, with `STATION_AGE_IDENTITY` set to the identity whose recipient is in
+`station.json`:
+
+    node trade/station/storymaps.mjs pull                  # open new batches into ~/.trade/storymaps
+    node trade/station/storymaps.mjs list
+    node trade/station/storymaps.mjs show <batch>          # every config; the email, if one was left
+    node trade/station/storymaps.mjs mark <batch> working
+    node trade/station/storymaps.mjs answer <batch> ./outline-1.md
+    node trade/station/storymaps.mjs mark <batch> delivered "emailed"
+
+Notifying is by hand, by email, for now. The buyer opens results with the passkey they sent with.
+To open sending: put the station's recipient in `station.json` and bind `BATCHES` (R2, `dw-trade`)
+on the Pages project. No price is taken; Stripe is a later leg.
