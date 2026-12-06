@@ -126,3 +126,112 @@ test('favorites: per item versioned, unknown records kept, ranking', () => {
   assert.deepEqual(favs.rank(maps, [...favs.list(s, 'acct-A'), { v: 'storymap-fav/1', kind: 'map', ref: 'c' }]).map(m => m.id), ['c', 'b', 'a']);
   assert.throws(() => favs.toggle(s, '', 'map', 'a'));
 });
+
+// ---------------------------------------------------------------- the outbox, end to end --
+import { mkdtemp as mkdtemp2 } from 'node:fs/promises';
+import { tmpdir as tmpdir2 } from 'node:os';
+import { join as join2 } from 'node:path';
+const outbox = await import('../../docs/js/storymap-outbox.mjs');
+const { handle: batchApi, batchWorkId, YOU, SITE } = await import('../web/batch-api.mjs');
+const { jobs } = await import('../station/storymaps.mjs');
+const { encrypt, decrypt } = await import('../vendor/you/age-seal.mjs');
+const { mintAgeIdentity } = await import('../vendor/you/age-mint.mjs');
+const { workChallenge } = await import('../vendor/you/verify.mjs');
+
+test('the vendored You files are the same for the browser and the station', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const a = (await readdir(new URL('trade/vendor/you/', root))).filter(f => f.endsWith('.mjs')).sort();
+  const b = (await readdir(new URL('docs/js/vendor/you/', root))).filter(f => f.endsWith('.mjs')).sort();
+  assert.deepEqual(b, a);
+  for (const f of a) assert.equal(await readFile(new URL('docs/js/vendor/you/' + f, root), 'utf8'),
+    await readFile(new URL('trade/vendor/you/' + f, root), 'utf8'), f);
+});
+
+const sub = globalThis.crypto.subtle;
+const b64u = u8 => Buffer.from(u8).toString('base64url');
+function rawToDer(raw) {
+  const int = b => { let i = 0; while (i < b.length - 1 && b[i] === 0) i++; b = b.subarray(i); if (b[0] & 0x80) b = Uint8Array.from([0, ...b]); return [0x02, b.length, ...b]; };
+  const body = [...int(raw.subarray(0, 32)), ...int(raw.subarray(32))];
+  return Uint8Array.from([0x30, body.length, ...body]);
+}
+// A passkey stand-in: what the You frame's `prove` hands back, signed with a real P-256 key.
+async function passkey() {
+  const k = await sub.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const spki = b64u(new Uint8Array(await sub.exportKey('spki', k.publicKey)));
+  const credId = 'cred' + b64u(crypto.getRandomValues(new Uint8Array(8)));
+  return { account: { credId, spki, alg: -7 }, async prove(challenge, origin = YOU.origin) {
+    const cd = new TextEncoder().encode(JSON.stringify({ type: 'webauthn.get', challenge, origin, topOrigin: SITE }));
+    const rp = new Uint8Array(await sub.digest('SHA-256', new TextEncoder().encode(YOU.rpId)));
+    const ad = new Uint8Array(37); ad.set(rp); ad[32] = 0x05;
+    const signed = new Uint8Array([...ad, ...new Uint8Array(await sub.digest('SHA-256', cd))]);
+    const sig = new Uint8Array(await sub.sign({ name: 'ECDSA', hash: 'SHA-256' }, k.privateKey, signed));
+    return { credId, clientDataJSON: b64u(cd), authenticatorData: b64u(ad), signature: b64u(rawToDer(sig)) };
+  } };
+}
+function binding() {
+  const m = new Map();
+  return { m,
+    get: async k => (m.has(k) ? { text: async () => new TextDecoder().decode(m.get(k)), body: m.get(k) } : null),
+    put: async (k, v) => m.set(k, typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(v)),
+    // the station's r2.mjs face over the same objects
+    store: { list: async p => [...m.keys()].filter(k => k.startsWith(p)), get: async k => (m.has(k) ? Buffer.from(m.get(k)) : null),
+      put: async (k, v) => m.set(k, typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(v)) } };
+}
+
+test('outbox: queue offline, send in one gesture, the station opens it, the buyer opens the result', async () => {
+  const s = memory(), station = await mintAgeIdentity(), buyer = await mintAgeIdentity(), key = await passkey();
+  const acct = key.account.credId;
+  const save = saves.makeSave(catalog, { map: 'low-toll', pins: { river: '1' }, cast: { investigator: 'Ada Vane' } }, 'Ada at the bridge');
+  outbox.add(s, acct, save, 3);
+  outbox.add(s, acct, save, 1);
+  assert.throws(() => outbox.add(s, acct, save, 0));
+  const items = outbox.listOutbox(s, acct);
+  assert.equal(items.length, 2);
+
+  // The page: build, seal to the station, prove over the exact bytes, send.
+  const batch = outbox.newBatchId();
+  const plain = outbox.buildBatch({ batch, items, account: acct, reply: buyer.recipient, email: 'reader@example.com' });
+  const sealed = await encrypt(station.recipient, new TextEncoder().encode(JSON.stringify(plain)));
+  const workId = await outbox.batchWorkId(batch, sealed);
+  assert.equal(workId, await batchWorkId(batch, sealed), 'page and server sign the same thing');
+  const { challenge, nonce } = await workChallenge(workId);
+  const body = { v: 'storymap-batch/1', batch, sealed: Buffer.from(sealed).toString('base64'), nonce, account: key.account, proof: await key.prove(challenge) };
+  const post = b => new Request('https://discoverywritten.com/api/batch', { method: 'POST', body: JSON.stringify(b) });
+
+  assert.equal((await batchApi(post(body), undefined)).status, 503, 'off until BATCHES is bound');
+  const r2 = binding();
+  const bad = { ...body, proof: await key.prove(challenge, 'https://evil.example') };
+  assert.equal((await batchApi(post(bad), r2)).status, 403);
+  const tampered = { ...body, sealed: Buffer.from(await encrypt(station.recipient, new Uint8Array([1]))).toString('base64') };
+  assert.equal((await batchApi(post(tampered), r2)).status, 403, 'the proof covers the exact bytes');
+  const ok = await batchApi(post(body), r2);
+  assert.equal(ok.status, 202);
+  assert.equal((await batchApi(post(body), r2)).status, 409);
+  assert.ok(![...r2.m.values()].some(v => new TextDecoder().decode(v).includes('reader@example.com')), 'R2 holds no plaintext');
+  outbox.recordSent(s, acct, batch, items);
+  assert.deepEqual(outbox.listOutbox(s, acct), []);
+  assert.equal(outbox.listSent(s, acct)[0].shots, 4);
+
+  // The station: pull, work, answer, deliver.
+  const dir = await mkdtemp2(join2(tmpdir2(), 'sm-'));
+  const lines = [];
+  const j = jobs({ store: r2.store, dir, identity: station.identity, log: l => lines.push(l) });
+  assert.deepEqual(await j.pull(), [batch]);
+  assert.deepEqual(await j.pull(), []);
+  const { batch: opened } = await j.show(batch.slice(0, 6));
+  assert.equal(opened.email, 'reader@example.com');
+  assert.equal(opened.items[0].save.cast.investigator, 'Ada Vane');
+  await j.mark(batch, 'working');
+  const result = join2(dir, 'outline-1.md');
+  await (await import('node:fs/promises')).writeFile(result, '# Ada at the bridge\n');
+  await j.answer(batch, result);
+  await j.mark(batch, 'delivered', 'emailed');
+
+  // The buyer: check status, fetch the file, open it with the passkey's identity.
+  const st = await (await batchApi(new Request(`https://discoverywritten.com/api/batch/${batch}`), r2)).json();
+  assert.equal(st.state, 'delivered');
+  assert.deepEqual(st.files, ['outline-1.md.age']);
+  const got = new Uint8Array(await (await batchApi(new Request(`https://discoverywritten.com/api/batch/${batch}/out/outline-1.md.age`), r2)).arrayBuffer());
+  assert.equal(new TextDecoder().decode(await decrypt(buyer.identity, got)), '# Ada at the bridge\n');
+  await assert.rejects(decrypt(station.identity, got), 'only the buyer opens it');
+});

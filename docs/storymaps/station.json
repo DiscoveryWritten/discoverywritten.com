@@ -1,0 +1,5 @@
+{
+  "v": 1,
+  "note": "The station's age recipient (age-keygen; the identity stays on the station as STATION_AGE_IDENTITY). The page seals every batch to it before sending. Empty means Send is off.",
+  "recipient": ""
+}

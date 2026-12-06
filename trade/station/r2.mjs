@@ -39,5 +39,19 @@ export function bucket({ account, key, secret, name, endpoint, fetch: f = fetch 
     put: (k, body, type = 'application/octet-stream') => call('PUT', k, { body, headers: { 'content-type': type, 'cache-control': 'no-store' } }),
     get: async k => { const r = await call('GET', k); return r.status === 404 ? null : Buffer.from(await r.arrayBuffer()); },
     del: k => call('DELETE', k),
+    // Every key under a prefix (ListObjectsV2, followed to the end).
+    list: async prefix => {
+      const keys = [];
+      let token = null;
+      do {
+        const query = { 'list-type': '2', prefix };
+        if (token) query['continuation-token'] = token;
+        const xml = await (await call('GET', '', { query })).text();
+        for (const m of xml.matchAll(/<Key>([^<]*)<\/Key>/g)) keys.push(m[1].replace(/&amp;/g, '&'));
+        const t = xml.match(/<NextContinuationToken>([^<]*)<\/NextContinuationToken>/);
+        token = /<IsTruncated>true<\/IsTruncated>/.test(xml) && t ? t[1] : null;
+      } while (token);
+      return keys;
+    },
   };
 }

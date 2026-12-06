@@ -150,3 +150,6 @@ body.project .stage .fav-row .label { font-size: var(--mono-caption); letter-spa
 body.project .stage button.chip.fav { background: var(--chip); color: var(--chip-ink); }
 body.project .stage button.star { font-size: var(--mono-caption); padding: var(--space-1) var(--space-2); text-transform: none; letter-spacing: 0; }
 body.project .stage button.star.on { background: var(--chip); color: var(--chip-ink); }
+body.project .stage.config .shots p { margin: var(--space-2) 0 0; }
+body.project .stage #send:disabled,
+body.project .stage #outbox-add:disabled { opacity: .5; cursor: default; }

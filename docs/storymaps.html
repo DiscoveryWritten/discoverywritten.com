@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/ds/spacing.css?v=20260823">
   <link rel="stylesheet" href="assets/ds/fonts.css?v=20260823">
   <link rel="stylesheet" href="css/projects.css?v=20261130">
-  <link rel="stylesheet" href="css/shelf.css?v=20261206d">
+  <link rel="stylesheet" href="css/shelf.css?v=20261206e">
   <meta name="viewport" content="width=device-width, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <!-- frame-src is the You passkey frame, which names the device account saves are
@@ -83,6 +83,11 @@
           <fieldset class="twists" id="twists">
             <legend>Twists</legend>
           </fieldset>
+          <fieldset class="shots">
+            <legend>Outbox</legend>
+            <label>Shots <input id="shots" type="number" min="1" max="20" value="3" /></label>
+            <p><button type="button" id="outbox-add">Add to outbox</button> <span class="muted-line">named as in “Your configs” below</span></p>
+          </fieldset>
         </form>
 
         <!-- SAVES. Kept in this browser only, under a You passkey account made on this device
@@ -103,6 +108,25 @@
           <p class="who" id="who" hidden><span id="who-text"></span> <button type="button" id="forget">Close</button></p>
         </section>
 
+        <!-- OUTBOX. Configs queued with a number of shots, kept on this device and sent together
+             in one passkey gesture (js/storymap-outbox.mjs). The batch is sealed here to the
+             station (storymaps/station.json) and posted to /api/batch; empty recipient or an
+             unbound BATCHES means Send stays off. No price is taken here yet. -->
+        <section class="stage saves" id="outbox" aria-label="Outbox">
+          <h3>Outbox</h3>
+          <p class="muted-line">Queue configs, even offline. Send them together with one passkey tap. Results come back sealed to your passkey.</p>
+          <ul class="save-list" id="outbox-list"></ul>
+          <p class="muted-line" id="outbox-empty">Nothing queued. Add a config from above.</p>
+          <form class="find" id="send-form" autocomplete="off">
+            <label for="email" class="sr-only">Email for a heads-up when results are in (optional)</label>
+            <input id="email" type="email" maxlength="120" placeholder="email for a heads-up (optional)" />
+            <button type="button" id="send" disabled>Send</button>
+          </form>
+          <p class="want" id="outbox-status" role="status"></p>
+          <p class="muted-line" id="sent-head" hidden>Sent</p>
+          <ul class="save-list" id="sent-list"></ul>
+        </section>
+
         <div id="footer" role="contentinfo" aria-label="Copyright">
           <div><img src="img/favicon.128.png" width="48" alt="Discovery Written" /></div>
           <div>&copy; <span class="copyright-year">2026</span> Discovery Written, LLC</div>
@@ -110,6 +134,6 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/storymap.js?v=20261206d"></script>
+  <script type="module" src="js/storymap.js?v=20261206e"></script>
 </body>
 </html>
