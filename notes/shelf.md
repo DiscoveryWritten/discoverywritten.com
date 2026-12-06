@@ -28,6 +28,7 @@ piece that could earn a tile.
 | artist-lockers | the bot, installed on one server | a monthly price, not a one-off |
 | reservations | one hosted booking page | stage could be a live demo calendar |
 | zero-fall-challenge, bedshock | the Bedrock pack as a download | pay what you want |
+| Story Maps | three outline attempts at one map with the buyer's cast; picks finished with a Rulebook | draft page `storymaps.html`, offer not open; maps live in trade-node `story-maps/` |
 | Stagecraft, again | more components, each its own tile on one page | the library she asked for: one `.stagecraft` folder per item |
 
 ## Orders, payment, video, the tab
