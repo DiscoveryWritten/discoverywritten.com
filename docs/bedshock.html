@@ -1,0 +1,164 @@
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bedshock</title>
+  <link rel="stylesheet" href="css/site.css?v=20261130">
+  <link rel="stylesheet" href="css/sub-pages.css?v=20260823">
+  <link rel="stylesheet" href="css/showcase.css?v=20260901">
+  <link rel="stylesheet" href="assets/ds/colors.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/typography.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/spacing.css?v=20260823">
+  <link rel="stylesheet" href="assets/ds/fonts.css?v=20260823">
+  <link rel="stylesheet" href="css/projects.css?v=20261206">
+  <link rel="stylesheet" href="css/bedshock.css?v=20261206">
+  <meta name="viewport" content="width=device-width, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <!-- connect-src 'self' is for bedshock/reports.jsonl, which js/bedshock.js reads and renders. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="
+    default-src 'self';
+    base-uri 'none';
+    connect-src 'self';
+    script-src 'self';
+    img-src 'self'">
+  <link rel="icon" type="image/png" href="img/favicon.128.png" sizes="128x128">
+  <link rel="apple-touch-icon" href="img/favicon.128.png" sizes="128x128">
+  <script src="js/copyright.js?v=20260823"></script>
+</head>
+<body class="showcase project bedshock">
+  <div id="bg">
+    <div id="dark"></div>
+
+    <div id="title-stack" role="banner" aria-label="Project title">
+      <div id="home-link">
+        <a href="./" class="brand-font" aria-label="Home link and logo">discovery Written</a>
+      </div>
+      <h1 id="title-stroke" inert>Bedshock</h1>
+      <h1 id="title" aria-describe="Title:">Bedshock</h1>
+    </div>
+
+    <div class="pair">
+      <h2 class="brand-font h-text-version">A project</h2>
+      <h2 class="brand-font h-audio-version"></h2>
+    </div>
+
+    <div class="pair links media">
+      <nav id="chapters-control" aria-label="Sections">
+        <div class="tabs" role="list" aria-label="Sections">
+          <a role="listitem" href="#battery">Battery</a>
+          <a role="listitem" href="#plugins">Add-ons</a>
+          <a role="listitem" href="#demos">Demos</a>
+          <a role="listitem" href="#reports">Reports</a>
+        </div>
+      </nav>
+      <div id="music-control" class="group-label" role="list" aria-label="Elsewhere">
+        <a role="list-item" href="https://github.com/DiscoveryWritten/bedshock" rel="noopener" title="Bedshock on GitHub">
+          <img alt="Bedshock mark" src="img/mini-bedshock.svg" width="45" />
+          <span>Source</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="scroll-top"></div>
+
+    <div id="showcase">
+      <div id="content" class="content">
+        <div class="feature">
+          <img src="img/mini-bedshock.svg" width="88" height="88" alt="Bedshock mark" />
+        </div>
+        <p class="tagline">What Bedrock can actually do, measured, per version.</p>
+
+        <!-- Words go here. Empty on purpose; css draws the placeholder. -->
+        <p class="note"></p>
+
+        <!-- THE BATTERY. A summary of the bedshock README, kept short. The repository is
+             public, so this links straight to it. -->
+        <section class="block" id="battery" aria-labelledby="battery-h">
+          <h3 id="battery-h">The battery</h3>
+          <p>
+            A failed render on Bedrock is silent: a query that cannot resolve draws
+            something anyway. So Bedshock asks the questions instead of assuming the
+            answers, and keeps every answer against the Minecraft version it was true on.
+          </p>
+          <ul class="facts">
+            <li><b>Questions</b> are hand-written and never contain an answer.</li>
+            <li><b>Answers</b> are append-only. A change is a new line, and the old one stays.</li>
+            <li><b>Negatives</b> are re-asked on every new version, so the day something
+              becomes possible, the test that proves it already exists.</li>
+            <li><b>Eyes-only</b> rows are answered by a person in game, never guessed.</li>
+          </ul>
+          <p class="visit">
+            <a href="https://github.com/DiscoveryWritten/bedshock" rel="noopener">Read the source</a>
+            <span class="host">github.com/DiscoveryWritten/bedshock</span>
+          </p>
+        </section>
+
+        <!-- THE ADD-ONS. Placeholders. These repositories are private for now, so nothing
+             here links into them; each card says what it is and nothing it should not.
+             data-status is free text shown as a chip. -->
+        <section class="block" id="plugins" aria-labelledby="plugins-h">
+          <h3 id="plugins-h">Add-ons</h3>
+          <p class="muted-line">Work in progress. Each one builds on what Bedshock has measured.</p>
+          <ul class="cards">
+            <li class="card" data-status="in progress">
+              <h4>Composable Portals</h4>
+              <p>Craftable, colour-coded, dimension-coded gates that load into a portal gun.
+                A gate's dimension is where its portal leads.</p>
+            </li>
+            <li class="card" data-status="in progress">
+              <h4>Portal Facilities</h4>
+              <p>The facility: things you find installed and already running, and goo you can
+                move but cannot yet make.</p>
+            </li>
+            <li class="card" data-status="in progress">
+              <h4>Portal Universe</h4>
+              <p>Everything past the facility walls. Where you learn what things are made of,
+                and make your own.</p>
+            </li>
+            <li class="card" data-status="planned">
+              <h4>Portal Arena</h4>
+              <p>Not a fourth add-on: a venue to play with the other three. Waves of mobs, or two
+                players and one divider.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- THE DEMOS. Placeholder until it is decided how to show them. Options in the PR
+             that added this page: link the Waterfall shelf (what is here now), list what is
+             published from its sources.txt, or embed one item page in a frame. -->
+        <section class="block" id="demos" aria-labelledby="demos-h">
+          <h3 id="demos-h">Marketplace demos</h3>
+          <p>
+            Builds are shelved on Waterfall, a small Marketplace-shaped gateway: categories,
+            an item page, a download, and a version history where every version is a git tag.
+          </p>
+          <p class="placeholder">Demos coming.</p>
+          <p class="visit">
+            <a href="https://waterfall.discoverywritten.com" rel="noopener">Visit Waterfall</a>
+            <span class="host">waterfall.discoverywritten.com</span>
+          </p>
+        </section>
+
+        <!-- THE REPORTS. Rendered by js/bedshock.js from bedshock/reports.jsonl, which is
+             committed by hand. The format is in bedshock/README.md. -->
+        <section class="block" id="reports" aria-labelledby="reports-h">
+          <h3 id="reports-h">Test reports</h3>
+          <p>
+            Results from playing a Bedshock-rigged build on real devices, kept for study.
+            Every report names the Minecraft version, the device, the build it tested and
+            what each question said.
+          </p>
+          <p class="muted-line" id="report-status" role="status">Loading reports…</p>
+          <ul class="report-list" id="report-list"></ul>
+        </section>
+
+        <div id="footer" role="contentinfo" aria-label="Copyright">
+          <div><img src="img/favicon.128.png" width="48" alt="Discovery Written" /></div>
+          <div>&copy; <span class="copyright-year">2026</span> Discovery Written, LLC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/bedshock.js?v=20261206"></script>
+</body>
+</html>

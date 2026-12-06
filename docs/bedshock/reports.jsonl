@@ -1,0 +1,3 @@
+# Bedshock test reports. One JSON object per line, newest at the bottom. Append-only.
+# Lines starting with # and blank lines are skipped. The format is in README.md beside this file.
+# Check before committing: node --test tools/bedshock-reports.test.mjs
