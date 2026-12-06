@@ -1,0 +1,6 @@
+# The bottle (tools/bottle writes it at deploy) is public source, read by dark mode from other origins,
+# such as you.discoverywritten.com, and fetched in ranges so a cut download resumes where it stopped.
+/.well-known/bottle*
+  Access-Control-Allow-Origin: *
+  Access-Control-Expose-Headers: Content-Length, Content-Range, Accept-Ranges
+  Cache-Control: no-cache

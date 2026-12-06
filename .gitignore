@@ -1,3 +1,6 @@
 .DS_Store
 tools/.wikicache/
 out/
+
+# written at deploy by tools/bottle
+docs/.well-known/bottle*
