@@ -4,6 +4,8 @@
 // states it may pass through. Two kinds exist so far:
 //
 //   one-shot  pay, then we make the thing and deliver it.            ($5 Stagecraft text animation)
+//   shots     pay for N shots of one config; all are delivered, big orders wait in a queue.
+//                                                                    (Story Maps, not open)
 //   n-shot    pay a small price for several drafts (proofs), the buyer picks some, and each
 //             pick is its own paid order that names this one as its parent.     (wisps, coming)
 //
@@ -12,6 +14,7 @@
 
 export const STATES = {
   received:  'Paid. Your order is in the queue.',
+  queued:    'A bulk order: waiting for its turn in the run.',
   cooking:   'Being made.',
   partner:   'Sent to the partner service that renders it.',
   proofs:    'Drafts are ready. Pick the ones you want finished.',
@@ -24,6 +27,7 @@ export const STATES = {
 export const KINDS = {
   'one-shot': ['received', 'cooking', 'partner', 'delivered', 'refunded', 'cancelled'],
   'n-shot':   ['received', 'cooking', 'partner', 'proofs', 'picked', 'delivered', 'refunded', 'cancelled'],
+  'shots':    ['received', 'queued', 'cooking', 'partner', 'delivered', 'refunded', 'cancelled'],
   'pick':     ['received', 'cooking', 'partner', 'delivered', 'refunded', 'cancelled'],
 };
 
@@ -42,11 +46,16 @@ export const OFFERS = [
   //   paymentLink: 'plink_…', ref: 'wisp__',
   //   pick: { paymentLink: 'plink_…', url: 'https://buy.stripe.com/…' },  // price per finished pick
   // },
-  // {
-  //   id: 'storymaps/three-up', title: 'Three outline attempts', kind: 'n-shot', shots: 3,
-  //   paymentLink: 'plink_…', ref: 'storymap__',          // storymap__<map>__<role>-<Name>__…
-  //   pick: { paymentLink: 'plink_…', url: 'https://buy.stripe.com/…' },  // price per finished map
-  // },
+  {
+    // N shots of one Story Maps config (trade/storymap.mjs reads the sm1 reference). Not open:
+    // no Payment Link until PRICES in storymap.mjs are set. Bulk orders (SHOTS.bulkFrom and up)
+    // go to `queued` before `cooking`.
+    id: 'storymaps/shots',
+    title: 'Story map shots',
+    kind: 'shots',
+    paymentLink: null,
+    ref: 'sm1__',
+  },
 ];
 
 const PICK = /^pick__(cs_(?:live|test)_[A-Za-z0-9]+)__([A-Za-z0-9-]+)$/;

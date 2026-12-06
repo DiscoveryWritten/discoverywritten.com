@@ -19,6 +19,8 @@ when the site is restarted.
 | `station/station.mjs` | The CLI that runs on the station |
 | `station/stripe.mjs`, `station/r2.mjs`, `station/queue.mjs` | Stripe read, R2 write (SigV4, no SDK), the flat-file queue |
 | `web/order-api.mjs` | The read-only `/api/order/*` handler |
+| `storymap.mjs` | Story Maps: the `sm1` order reference (one config, N shots), shot tiers and prices. `docs/js/storymap-ref.mjs` is a copy the test keeps equal |
+| `web/signal-api.mjs` | `POST /api/signal`: anonymous demand signals (search misses, "more like this") to R2 `signals/`, off until the `SIGNALS` binding is set |
 | `test/` | `node --test trade/test/*.test.mjs`: a fake Stripe and a fake R2, end to end |
 
 ## Kinds of order
@@ -28,6 +30,8 @@ when the site is restarted.
   drafts. When the station marks it `proofs`, `/order` shows the drafts with checkboxes, and
   "Finish these" opens the offer's pick Payment Link with `client_reference_id =
   pick__<parent session>__1-3`.
+- **shots**: received → (queued) → cooking → delivered. N shots of one Story Maps config, all
+  delivered; bulk orders wait in `queued`.
 - **pick**: each paid pick is its own order with `parent` and `picks`. The station adds it to the
   parent's `children` and moves the parent to `picked`. Finals are delivered on the pick order.
 
