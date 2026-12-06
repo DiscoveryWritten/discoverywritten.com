@@ -1,7 +1,10 @@
-// Story Maps shelf page: search the catalog, configure one map, and keep the order reference
-// and the buy button in step. The reference is built by storymap-ref.mjs, the same code the
-// station reads it back with. Until data-pay is set the button shows but does nothing.
-import { encode, quote, SHOTS } from './storymap-ref.mjs?v=20261206b';
+// Story Maps: search the catalog, configure one map, and save configs on this device under a You
+// passkey account. Nothing is sold here yet and nothing is sent to a server: the passkey frame only
+// names the account, and saves live in localStorage (storymap-saves.mjs).
+import { embedYou } from './you-embed.mjs?v=20261206c';
+import { makeSave, readSave, list, put, remove } from './storymap-saves.mjs?v=20261206c';
+
+const YOU = 'https://you.discoverywritten.com';
 
 const $ = id => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
@@ -10,7 +13,6 @@ const el = (tag, attrs = {}, ...kids) => {
   e.append(...kids);
   return e;
 };
-const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
 
 let catalog = { maps: [] };
 let current = null;
@@ -77,9 +79,8 @@ function pick(m) {
     el('input', Object.assign({ name: 'role:' + r.id, maxlength: '20', pattern: "[A-Za-z' -]{0,20}" },
       r.required ? { required: '' } : { placeholder: 'optional' })))));
   $('twists').replaceChildren(el('legend', { text: 'Twists' }), ...m.axes.map(a => el('label', {}, a.label,
-    el('select', { name: 'axis:' + a.id }, el('option', { value: '' }, 'Vary across shots'),
+    el('select', { name: 'axis:' + a.id }, el('option', { value: '' }, 'Leave it open'),
       ...a.options.map((o, i) => el('option', { value: String(i) }, o))))));
-  update();
 }
 
 function read() {
@@ -87,46 +88,80 @@ function read() {
   const cast = {}, pins = {};
   for (const r of current.roles) cast[r.id] = f.elements['role:' + r.id].value;
   for (const a of current.axes) pins[a.id] = f.elements['axis:' + a.id].value;
-  return { map: current.id, shots: Number($('shots').value), cast, pins };
+  return { map: current.id, cast, pins };
 }
 
-function update() {
+
+// ---------------------------------------------------------------- saves --
+let account = sessionStorage.getItem('storymaps.account') || '';
+let you = null;
+const say = t => { $('save-status').textContent = t; };
+
+function load(cfg) {
+  const m = catalog.maps.find(x => x.id === cfg.map);
+  if (!m) return;
+  $('q').value = '';
+  search('', false);
+  pick(m);
+  const f = $('config');
+  for (const r of m.roles) f.elements['role:' + r.id].value = cfg.cast[r.id] || '';
+  for (const a of m.axes) f.elements['axis:' + a.id].value = cfg.pins[a.id] == null ? '' : String(cfg.pins[a.id]);
+  $('config').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function render() {
+  $('who').hidden = !account;
+  $('who-text').textContent = account ? 'Showing the configs saved under this passkey.' : '';
+  const saves = account ? list(localStorage, account) : [];
+  $('save-list').replaceChildren(...saves.map(s => {
+    const cfg = readSave(catalog, s);
+    const del = el('button', { type: 'button' }, 'Delete');
+    del.addEventListener('click', () => { remove(localStorage, account, s.id); render(); });
+    const open = el('button', { type: 'button' }, 'Load');
+    if (cfg) open.addEventListener('click', () => load(cfg)); else open.disabled = true;
+    const when = s.savedAt ? new Date(s.savedAt).toLocaleString() : '';
+    return el('li', {}, el('strong', { text: s.name || '(unnamed)' }), ' ',
+      el('span', { class: 'meta', text: [s.map?.title, when, cfg ? '' : `saved as ${s.v || 'unknown'}, which this page can't load`].filter(Boolean).join(' · ') }),
+      ' ', open, ' ', del);
+  }));
+  if (account && !saves.length) say('Nothing saved under this passkey yet.');
+}
+
+async function signIn() {
+  if (account) return account;
+  if (!you) throw new Error('The passkey frame has not loaded.');
+  const challenge = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  say('Use a passkey in the box above, or make a new one for this device.');
+  const r = await you.prove({ challenge, reason: 'keep your story map configs on this device' });
+  account = String(r.account || '');
+  if (!account) throw new Error('No account came back.');
+  sessionStorage.setItem('storymaps.account', account);
+  say('');
+  return account;
+}
+
+$('save-form').addEventListener('submit', async e => {
+  e.preventDefault();
   if (!current) return;
-  const cfg = read();
-  const n = cfg.shots;
-  const q = quote(n);
-  const varying = current.axes.filter(a => cfg.pins[a.id] === '').length;
-  $('tier').textContent = [
-    q.tier === 'one' ? 'One shot: a single telling, at a small premium.'
-      : q.tier === 'bulk' ? `Bulk: ${SHOTS.bulkFrom}–${SHOTS.max} shots, made in a queued run.`
-      : `${n} shots, priced per shot.`,
-    n > 1 && !varying ? 'Every twist is pinned, so the shots differ only in the telling.' : '',
-  ].filter(Boolean).join(' ');
-  $('offer-title').textContent = `${n} ${n === 1 ? 'shot' : 'shots'} of ${current.title}`;
-  $('price').textContent = q.total == null ? '$—' : money(q.total);
-  const r = encode(catalog, cfg);
-  $('ref').textContent = r.ok ? 'Order reference: ' + r.ref : r.errors.join(' · ');
-  $('ref').classList.toggle('bad', !r.ok);
-  const buy = $('buy');
-  if (buy.dataset.pay && r.ok && q.total != null) {
-    const url = new URL(buy.dataset.pay);
-    url.searchParams.set('client_reference_id', r.ref);
-    buy.href = url.toString();
-    buy.removeAttribute('aria-disabled');
-    buy.textContent = 'Buy';
-  } else {
-    buy.href = '#';
-    buy.setAttribute('aria-disabled', 'true');
-    buy.textContent = buy.dataset.pay ? 'Finish the config' : 'Not open yet';
-  }
-}
+  try {
+    await signIn();
+    put(localStorage, account, makeSave(catalog, read(), $('save-name').value));
+    $('save-name').value = '';
+    say('Saved on this device.');
+    render();
+  } catch (err) { say(err.message === 'cancelled' ? 'Not saved.' : 'Not saved: ' + err.message); }
+});
+$('forget').addEventListener('click', () => {
+  account = ''; sessionStorage.removeItem('storymaps.account'); say('Closed. Your configs stay on this device.'); render();
+});
 
-$('buy').addEventListener('click', e => { if ($('buy').getAttribute('aria-disabled')) e.preventDefault(); });
-$('config').addEventListener('input', update);
+embedYou($('you-slot'), YOU, { height: 0 }).then(y => { you = y; })
+  .catch(() => say('The passkey frame did not load, so saving is off.'));
+
 $('config').addEventListener('submit', e => e.preventDefault());
-$('shots').max = SHOTS.max;
 $('find').addEventListener('submit', e => { e.preventDefault(); search($('q').value, true); });
 $('q').addEventListener('input', () => search($('q').value, false));
 
-fetch('storymaps/catalog.json', { cache: 'no-cache' }).then(r => r.json()).then(c => { catalog = c; search('', false); })
+fetch('storymaps/catalog.json', { cache: 'no-cache' }).then(r => r.json()).then(c => { catalog = c; search('', false); render(); })
   .catch(() => { $('want').textContent = 'The catalog did not load.'; });

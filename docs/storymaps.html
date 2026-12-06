@@ -10,17 +10,18 @@
   <link rel="stylesheet" href="assets/ds/spacing.css?v=20260823">
   <link rel="stylesheet" href="assets/ds/fonts.css?v=20260823">
   <link rel="stylesheet" href="css/projects.css?v=20261130">
-  <link rel="stylesheet" href="css/shelf.css?v=20261206b">
+  <link rel="stylesheet" href="css/shelf.css?v=20261206c">
   <meta name="viewport" content="width=device-width, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <!-- No frame yet: the map explorer (trade-node story-maps/play.html) has no
-       public host. When it gets one, its origin goes in frame-src and connect-src
-       (the catalog moves there too). -->
+  <!-- frame-src is the You passkey frame, which names the device account saves are
+       kept under. The map explorer (trade-node story-maps/play.html) has no public
+       host yet; when it gets one, its origin goes here too. -->
   <meta http-equiv="Content-Security-Policy"
     content="
     default-src 'self';
     base-uri 'none';
     script-src 'self';
+    frame-src https://you.discoverywritten.com;
     img-src 'self'">
   <link rel="icon" type="image/png" href="img/favicon.128.png" sizes="128x128">
   <link rel="apple-touch-icon" href="img/favicon.128.png" sizes="128x128">
@@ -56,7 +57,7 @@
         <div class="feature">
           <img src="img/mini-storymaps.svg" width="88" height="88" alt="Story Maps mark" />
         </div>
-        <p class="tagline">Pick a story. Cast it. Roll it.</p>
+        <p class="tagline">Pick a story. Cast it. Keep it.</p>
 
         <!-- THE STAGE. Search the catalog by archetype, pick one map, cast its roles, pin each
              twist or let it vary, and choose how many shots of that config. The catalog is a copy
@@ -81,25 +82,24 @@
           <fieldset class="twists" id="twists">
             <legend>Twists</legend>
           </fieldset>
-          <fieldset class="shots">
-            <legend>Shots</legend>
-            <label>How many <input id="shots" name="shots" type="number" min="1" max="20" value="3" /></label>
-            <p class="tier" id="tier"></p>
-          </fieldset>
-          <p class="ref" id="ref" role="status"></p>
         </form>
 
-        <!-- THE OFFER. N shots of the config above (kind "shots" in trade/offers.mjs). data-pay
-             stays empty until the prices in trade/storymap.mjs are set and a Payment Link exists;
-             until then the button shows but is not open. -->
-        <section class="offer" aria-label="Buy">
-          <h3 id="offer-title">Story map shots</h3>
-          <p class="price" id="price">$&mdash;</p>
-          <ul class="terms">
-            <li>Each shot is one telling of the map with your cast: an outline, an importable Rulebook, and a link to step through it.</li>
-            <li>Twists you leave to vary change from shot to shot. One shot costs a little more than a shot in a set; ten or more go into the bulk queue.</li>
-          </ul>
-          <a class="buy" id="buy" data-pay="" href="#" aria-disabled="true">Not open yet</a>
+        <!-- SAVES. Kept in this browser only, under a You passkey account made on this device
+             (js/storymap-saves.mjs). The passkey frame comes from you.discoverywritten.com and
+             only names the account; nothing is sent to any server. No shots are sold here yet:
+             the offer and its order reference (trade/storymap.mjs) wait for prices. -->
+        <section class="stage saves" id="saves" aria-label="Saved configs">
+          <h3>Your configs</h3>
+          <p class="muted-line">Saved on this device under a passkey. Nothing leaves it.</p>
+          <form class="find" id="save-form" autocomplete="off">
+            <label for="save-name" class="sr-only">Name this config</label>
+            <input id="save-name" maxlength="60" placeholder="name this config" />
+            <button type="submit">Save</button>
+          </form>
+          <div id="you-slot"></div>
+          <p class="want" id="save-status" role="status"></p>
+          <ul class="save-list" id="save-list"></ul>
+          <p class="who" id="who" hidden><span id="who-text"></span> <button type="button" id="forget">Close</button></p>
         </section>
 
         <div id="footer" role="contentinfo" aria-label="Copyright">
@@ -109,6 +109,6 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/storymap.js?v=20261206b"></script>
+  <script type="module" src="js/storymap.js?v=20261206c"></script>
 </body>
 </html>

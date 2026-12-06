@@ -86,3 +86,25 @@ test('signals: tiny, anonymous, off until bound', async () => {
   assert.deepEqual(put[0][1], { v: 1, kind: 'miss', q: 'depressed sidekick', at: at.toISOString() });
   assert.equal(normalize('a'.repeat(99)).length, 40);
 });
+
+const saves = await import('../../docs/js/storymap-saves.mjs');
+const memory = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), m }; };
+
+test('saves: versioned, complete, per account, and never migrated', () => {
+  const s = memory();
+  const at = new Date('2026-12-06T20:00:00Z');
+  const save = saves.makeSave(catalog, { map: 'low-toll', pins: { culprit: '', river: '1' }, cast: { investigator: ' Ada Vane ', magistrate: '' } }, '', at, 'a1');
+  assert.deepEqual(save, { v: 'storymap-config/1', id: 'a1', name: 'The Low Toll', savedAt: at.toISOString(),
+    catalog: 'storymaps-catalog/1', map: { id: 'low-toll', title: 'The Low Toll' },
+    pins: { culprit: null, river: 1, town: null }, cast: { investigator: 'Ada Vane' } });
+  saves.put(s, 'acct-A', save);
+  saves.put(s, 'acct-A', { ...save, name: 'renamed' });
+  assert.equal(saves.list(s, 'acct-A').length, 1);
+  assert.deepEqual(saves.list(s, 'acct-B'), []);
+  assert.deepEqual(saves.readSave(catalog, save), { map: 'low-toll', pins: { culprit: null, river: 1, town: null }, cast: { investigator: 'Ada Vane' } });
+  assert.equal(saves.readSave(catalog, { ...save, v: 'storymap-config/2' }), null);
+  assert.equal(saves.readSave(catalog, { ...save, map: { id: 'gone' } }), null);
+  saves.remove(s, 'acct-A', 'a1');
+  assert.deepEqual(saves.list(s, 'acct-A'), []);
+  assert.throws(() => saves.put(s, '', save));
+});
