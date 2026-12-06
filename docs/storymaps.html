@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/ds/spacing.css?v=20260823">
   <link rel="stylesheet" href="assets/ds/fonts.css?v=20260823">
   <link rel="stylesheet" href="css/projects.css?v=20261130">
-  <link rel="stylesheet" href="css/shelf.css?v=20261206c">
+  <link rel="stylesheet" href="css/shelf.css?v=20261206d">
   <meta name="viewport" content="width=device-width, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <!-- frame-src is the You passkey frame, which names the device account saves are
@@ -70,6 +70,7 @@
             <input id="q" name="q" maxlength="40" placeholder="mystery, ticking clock, sidekick…" />
             <button type="submit">Search</button>
           </form>
+          <p class="chips fav-row" id="fav-row" hidden></p>
           <p class="want" id="want" role="status"></p>
           <div class="map-list" id="maps" role="list"></div>
         </section>
@@ -90,7 +91,7 @@
              the offer and its order reference (trade/storymap.mjs) wait for prices. -->
         <section class="stage saves" id="saves" aria-label="Saved configs">
           <h3>Your configs</h3>
-          <p class="muted-line">Saved on this device under a passkey. Nothing leaves it.</p>
+          <p class="muted-line">Saved on this device under a passkey, with your favorites. Nothing leaves it.</p>
           <form class="find" id="save-form" autocomplete="off">
             <label for="save-name" class="sr-only">Name this config</label>
             <input id="save-name" maxlength="60" placeholder="name this config" />
@@ -109,6 +110,6 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/storymap.js?v=20261206c"></script>
+  <script type="module" src="js/storymap.js?v=20261206d"></script>
 </body>
 </html>

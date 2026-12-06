@@ -108,3 +108,21 @@ test('saves: versioned, complete, per account, and never migrated', () => {
   assert.deepEqual(saves.list(s, 'acct-A'), []);
   assert.throws(() => saves.put(s, '', save));
 });
+
+const favs = await import('../../docs/js/storymap-favs.mjs');
+
+test('favorites: per item versioned, unknown records kept, ranking', () => {
+  const s = memory();
+  s.setItem('storymaps.favs.acct-A', JSON.stringify([{ v: 'storymap-fav/9', kind: 'mood', ref: 'x' }]));
+  favs.toggle(s, 'acct-A', 'archetype', 'ticking clock', new Date('2026-12-06T20:00:00Z'));
+  favs.toggle(s, 'acct-A', 'map', 'b');
+  assert.equal(JSON.parse(s.getItem('storymaps.favs.acct-A')).length, 3, 'the unknown record survives');
+  assert.deepEqual(favs.list(s, 'acct-A').map(f => f.ref), ['b', 'ticking clock']);
+  favs.toggle(s, 'acct-A', 'map', 'b');
+  assert.deepEqual(favs.list(s, 'acct-A').map(f => f.ref), ['ticking clock']);
+  assert.deepEqual(favs.list(s, 'acct-B'), []);
+  const maps = [{ id: 'a', archetypes: ['mystery'] }, { id: 'b', archetypes: ['ticking clock'] }, { id: 'c', archetypes: [] }];
+  assert.deepEqual(favs.rank(maps, favs.list(s, 'acct-A')).map(m => m.id), ['b', 'a', 'c']);
+  assert.deepEqual(favs.rank(maps, [...favs.list(s, 'acct-A'), { v: 'storymap-fav/1', kind: 'map', ref: 'c' }]).map(m => m.id), ['c', 'b', 'a']);
+  assert.throws(() => favs.toggle(s, '', 'map', 'a'));
+});

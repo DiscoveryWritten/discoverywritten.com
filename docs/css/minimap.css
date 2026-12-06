@@ -1,0 +1,18 @@
+/* A page whose background is a minimap of its own text (js/minimap.js).
+ *
+ * The canvas is fixed to the viewport and sits under everything at z-index -1.
+ * That works because nothing here gives the root a background: body's
+ * propagates to the viewport and is painted beneath it. The map paints its own
+ * ground, so the template's tint over #showcase is taken off to let it show;
+ * the paper panel keeps its own surface. */
+
+#minimap {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.project.fighter #showcase { background-color: transparent; }

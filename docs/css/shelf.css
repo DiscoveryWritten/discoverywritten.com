@@ -145,3 +145,8 @@ body.project .stage .save-list .meta,
 body.project .stage .who { font-size: var(--mono-caption); color: var(--text-muted); }
 body.project .stage .save-list button,
 body.project .stage .who button { font-size: var(--mono-caption); padding: var(--space-1) var(--space-2); }
+body.project .stage .fav-row { margin: var(--space-3) 0 0; align-items: center; }
+body.project .stage .fav-row .label { font-size: var(--mono-caption); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-muted); }
+body.project .stage button.chip.fav { background: var(--chip); color: var(--chip-ink); }
+body.project .stage button.star { font-size: var(--mono-caption); padding: var(--space-1) var(--space-2); text-transform: none; letter-spacing: 0; }
+body.project .stage button.star.on { background: var(--chip); color: var(--chip-ink); }
