@@ -1,8 +1,9 @@
 // Story Maps: search the catalog, configure one map, and save configs on this device under a You
 // passkey account. Nothing is sold here yet and nothing is sent to a server: the passkey frame only
 // names the account, and saves live in localStorage (storymap-saves.mjs).
-import { embedYou } from './you-embed.mjs?v=20261206c';
-import { makeSave, readSave, list, put, remove } from './storymap-saves.mjs?v=20261206c';
+import { embedYou } from './you-embed.mjs?v=20261206d';
+import { makeSave, readSave, list, put, remove } from './storymap-saves.mjs?v=20261206d';
+import * as favs from './storymap-favs.mjs?v=20261206d';
 
 const YOU = 'https://you.discoverywritten.com';
 
@@ -16,6 +17,7 @@ const el = (tag, attrs = {}, ...kids) => {
 
 let catalog = { maps: [] };
 let current = null;
+let account = sessionStorage.getItem('storymaps.account') || '';
 const sent = new Set();
 
 // One signal per query per visit. Resolves true only when it was stored, so the page never
@@ -34,7 +36,7 @@ function search(q, record) {
   q = q.trim().toLowerCase();
   const live = catalog.maps.filter(m => m.status === 'live');
   const words = q.split(/\s+/).filter(Boolean);
-  const hits = words.length ? live.filter(m => words.every(w => haystack(m).includes(w))) : live;
+  const hits = favs.rank(words.length ? live.filter(m => words.every(w => haystack(m).includes(w))) : live, myFavs());
   const want = $('want');
   want.replaceChildren();
   if (q && !hits.length) {
@@ -48,14 +50,46 @@ function search(q, record) {
       signal('more', q).then(ok => more.replaceWith(ok ? 'Noted.' : ''));
     });
     want.append(`${hits.length} ${hits.length === 1 ? 'map' : 'maps'} for “${q}”. `, more);
+    if (live.some(m => m.archetypes.includes(q))) want.append(' ', star('archetype', q, 'this archetype'));
   }
+  favRow();
   $('maps').replaceChildren(...hits.map(card));
   if (hits.length && (!current || !hits.includes(current))) pick(hits[0]);
 }
 
+// ------------------------------------------------------------ favorites --
+const myFavs = () => (account ? favs.list(localStorage, account) : []);
+
+function star(kind, ref, what) {
+  const on = favs.has(myFavs(), kind, ref);
+  const b = el('button', { type: 'button', class: 'star' + (on ? ' on' : ''), 'aria-pressed': String(on),
+    title: (on ? 'Unfavorite ' : 'Favorite ') + what }, on ? '★ Favorite' : '☆ Favorite');
+  b.addEventListener('click', async () => {
+    try {
+      await signIn();
+      favs.toggle(localStorage, account, kind, ref);
+      search($('q').value, false);
+      render();
+    } catch (err) { say(err.message === 'cancelled' ? '' : 'Not changed: ' + err.message); }
+  });
+  return b;
+}
+
+// The archetypes a person favorited, as one-tap searches above the list.
+function favRow() {
+  const arch = myFavs().filter(f => f.kind === 'archetype').map(f => f.ref);
+  $('fav-row').hidden = !arch.length;
+  $('fav-row').replaceChildren(el('span', { class: 'label', text: 'Your archetypes' }), ...arch.map(a => {
+    const b = el('button', { type: 'button', class: 'chip fav' }, '★ ' + a);
+    b.addEventListener('click', () => { $('q').value = a; search(a, true); });
+    return b;
+  }));
+}
+
 function card(m) {
+  const mine = new Set(myFavs().filter(f => f.kind === 'archetype').map(f => f.ref));
   const chips = el('p', { class: 'chips' }, ...m.archetypes.map(a => {
-    const b = el('button', { type: 'button', class: 'chip' }, a);
+    const b = el('button', { type: 'button', class: 'chip' + (mine.has(a) ? ' fav' : '') }, (mine.has(a) ? '★ ' : '') + a);
     b.addEventListener('click', () => { $('q').value = a; search(a, true); });
     return b;
   }));
@@ -63,7 +97,7 @@ function card(m) {
   choose.addEventListener('click', () => pick(m));
   return el('article', { class: 'map-card' + (current === m ? ' on' : ''), role: 'listitem' },
     el('h3', { text: m.title }), el('p', { class: 'genre', text: m.genre }),
-    el('ul', { class: 'preview' }, ...m.preview.map(t => el('li', { text: t }))), chips, choose);
+    el('ul', { class: 'preview' }, ...m.preview.map(t => el('li', { text: t }))), chips, choose, ' ', star('map', m.id, m.title));
 }
 
 function pick(m) {
@@ -93,7 +127,6 @@ function read() {
 
 
 // ---------------------------------------------------------------- saves --
-let account = sessionStorage.getItem('storymaps.account') || '';
 let you = null;
 const say = t => { $('save-status').textContent = t; };
 
@@ -138,6 +171,7 @@ async function signIn() {
   if (!account) throw new Error('No account came back.');
   sessionStorage.setItem('storymaps.account', account);
   say('');
+  search($('q').value, false);
   return account;
 }
 
@@ -153,7 +187,7 @@ $('save-form').addEventListener('submit', async e => {
   } catch (err) { say(err.message === 'cancelled' ? 'Not saved.' : 'Not saved: ' + err.message); }
 });
 $('forget').addEventListener('click', () => {
-  account = ''; sessionStorage.removeItem('storymaps.account'); say('Closed. Your configs stay on this device.'); render();
+  account = ''; sessionStorage.removeItem('storymaps.account'); say('Closed. Your configs and favorites stay on this device.'); search($('q').value, false); render();
 });
 
 embedYou($('you-slot'), YOU, { height: 0 }).then(y => { you = y; })
