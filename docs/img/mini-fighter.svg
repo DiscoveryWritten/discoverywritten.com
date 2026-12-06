@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="100 100 824 824">
+<!-- Fighter's icon (fighter macos/Sources/FighterIcon, the six layers in name order), with the
+     ground full-bleed like the other minis. -->
+<rect x="100" y="100" width="824" height="824" fill="#24252d"/>
+<rect x="264.9" y="238.8" width="91.4" height="84.9" rx="12.9" fill="#3a5154"/>
+<rect x="280.6" y="333.9" width="343.0" height="79.4" rx="12.9" fill="#1c1d23"/>
+<rect x="367.7" y="526.8" width="59.9" height="62.8" rx="12.9" fill="#191a1f"/>
+<rect x="443.9" y="619.1" width="59.9" height="62.8" rx="12.9" fill="#191a1f"/>
+<rect x="207.8" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#59595d"/>
+<rect x="251.3" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#919090"/>
+<rect x="251.3" y="440.9" width="31.4" height="49.8" rx="9.0" fill="#59595d"/>
+<rect x="294.9" y="440.9" width="42.2" height="49.8" rx="9.0" fill="#919090"/>
+<rect x="349.3" y="440.9" width="20.5" height="49.8" rx="9.0" fill="#59595d"/>
+<rect x="382.0" y="440.9" width="31.4" height="49.8" rx="9.0" fill="#919090"/>
+<rect x="294.9" y="533.2" width="20.5" height="49.8" rx="9.0" fill="#59595d"/>
+<rect x="327.5" y="533.2" width="42.2" height="49.8" rx="9.0" fill="#919090"/>
+<rect x="382.0" y="533.2" width="31.4" height="49.8" rx="9.0" fill="#919090"/>
+<rect x="458.2" y="533.2" width="31.4" height="49.8" rx="9.0" fill="#919090"/>
+<rect x="338.4" y="625.5" width="53.1" height="49.8" rx="9.0" fill="#59595d"/>
+<rect x="251.3" y="717.8" width="64.0" height="49.8" rx="9.0" fill="#59595d"/>
+<rect x="207.8" y="256.4" width="64.0" height="49.8" rx="9.0" fill="#a98fb8"/>
+<rect x="294.9" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#7f9fd0"/>
+<rect x="349.3" y="348.7" width="42.2" height="49.8" rx="9.0" fill="#887495"/>
+<rect x="414.7" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#7f9fd0"/>
+<rect x="469.1" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#887495"/>
+<rect x="523.5" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#7f9fd0"/>
+<rect x="578.0" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#887495"/>
+<rect x="665.1" y="348.7" width="85.8" height="49.8" rx="9.0" fill="#887495"/>
+<rect x="763.1" y="348.7" width="31.4" height="49.8" rx="9.0" fill="#887495"/>
+<rect x="284.0" y="256.4" width="53.1" height="49.8" rx="9.0" fill="#6fb7b0"/>
+<rect x="360.2" y="256.4" width="20.5" height="49.8" rx="9.0" fill="#d98a4e"/>
+<rect x="327.5" y="717.8" width="42.2" height="49.8" rx="9.0" fill="#d98a4e"/>
+<rect x="403.8" y="625.5" width="42.2" height="49.8" rx="9.0" fill="#e0607e"/>
+<rect x="458.2" y="625.5" width="31.4" height="49.8" rx="9.0" fill="#e0607e"/>
+</svg>

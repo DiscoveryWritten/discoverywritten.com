@@ -24,6 +24,7 @@ body.project.anecdote { --chip: var(--lilac); --chip-ink: var(--ink); }
 body.project.fcpm     { --chip: #ffc61a;      --chip-ink: #101010; }
 body.project.stagecraft { --chip: #241a4d;  --chip-ink: #efe8ff; }
 body.project.storymaps { --chip: #13302b;  --chip-ink: #e6f2dc; }
+body.project.fighter { --chip: #24252d;  --chip-ink: #e0607e; }
 
 /* No album art behind these, and the index keeps the splatter to itself. */
 body.project #bg { background-image: none; }
