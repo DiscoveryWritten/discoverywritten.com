@@ -85,7 +85,7 @@ body.project .offer .buy[aria-disabled="true"] {
 }
 
 /* Story Maps: a catalog to search, one config, the offer. */
-body.project .stage.maps .find { display: flex; margin: 0; }
+body.project .stage .find { display: flex; margin: 0; }
 body.project .stage .want { min-height: 1.5em; margin: var(--space-2) 0; font-size: var(--mono-caption); color: var(--text-muted); }
 body.project .stage .map-list { display: grid; gap: var(--space-3); }
 body.project .stage .map-card,
@@ -133,3 +133,15 @@ body.project .stage select {
 body.project .stage .tier { margin: 0; font-size: var(--mono-caption); color: var(--text-muted); }
 body.project .stage .ref { margin: var(--space-4) 0 0; font-size: var(--mono-caption); color: var(--text-muted); overflow-wrap: anywhere; }
 body.project .stage .ref.bad { color: var(--text-strong); }
+body.project .stage.saves {
+  padding: var(--space-4) var(--space-5);
+  border: var(--rule) solid var(--border);
+  margin-bottom: var(--space-6);
+}
+body.project .stage .muted-line { margin: 0 0 var(--space-3); font-size: var(--mono-caption); color: var(--text-muted); }
+body.project .stage .save-list { list-style: none; margin: 0; padding: 0; font-size: var(--mono-small); }
+body.project .stage .save-list li { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-faint); }
+body.project .stage .save-list .meta,
+body.project .stage .who { font-size: var(--mono-caption); color: var(--text-muted); }
+body.project .stage .save-list button,
+body.project .stage .who button { font-size: var(--mono-caption); padding: var(--space-1) var(--space-2); }
