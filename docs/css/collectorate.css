@@ -104,6 +104,22 @@ body.lockthemirror {
   --rail: #ffffff26;
 }
 
+body.taptap {
+  --bg1: oklch(0.95 0.008 80);
+  --bg2: oklch(0.97 0.015 70);
+  --stroke: #f6f3ee;
+  --art: url('../img/taptap-square.webp');
+  --art-size: 1600px 1600px;
+  --panel: #fbf9f5d9;
+  --panel-line: #d6d2cb;
+  --veil: #f4f0e86b;
+  --ink: #1c2230;
+  --ink-soft: #5e6472;
+  --accent: #2f55a4;
+  --accent-2: #c8641e;
+  --rail: #1c223026;
+}
+
 body.healyourself {
   --bg1: oklch(0.18 0.03 310);
   --bg2: oklch(0.28 0.07 340);
