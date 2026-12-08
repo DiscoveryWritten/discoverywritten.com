@@ -27,6 +27,7 @@ body.project.storymaps { --chip: #13302b;  --chip-ink: #e6f2dc; }
 body.project.bedshock { --chip: #1d2a1a;  --chip-ink: #e9f5c8; }
 body.project.fighter { --chip: #24252d;  --chip-ink: #e0607e; }
 body.project.fm { --chip: #1f2619;  --chip-ink: #a3ad94; }
+body.project.mythulu { --chip: #1e2035;  --chip-ink: #cd99b7; }
 
 /* No album art behind these, and the index keeps the splatter to itself. */
 body.project #bg { background-image: none; }
@@ -123,7 +124,8 @@ body.project .tagline {
   text-align: center;
 }
 
-body.project .note { margin: 0 0 var(--space-5); }
+/* site.css tints .content p for the dark index; the panel is paper. */
+body.project .note { margin: 0 0 var(--space-5); color: var(--text-body); }
 /* Written later; the placeholder lives in css so filling it in deletes
    nothing. */
 body.project .note:empty { display: block; min-height: 4rem; }
