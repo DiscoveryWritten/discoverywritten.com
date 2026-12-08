@@ -1,7 +1,7 @@
 /* The map: this page's own text, drawn behind it the way Fighter's map visor
  * draws any buffer.
  *
- * Three steps, the same division Fighter has (editor-notes notes/minimap.md):
+ * Three steps, the same division Fighter has (DiscoveryWritten/notes, fighter branch: fighter/notes/minimap.md):
  *
  *   write   the live document written out as source, one line per tag, text
  *           or comment line, indented by depth. Each text node remembers its
