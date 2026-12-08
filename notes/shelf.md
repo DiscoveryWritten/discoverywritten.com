@@ -25,6 +25,7 @@ piece that could earn a tile.
 | project | smallest sellable piece | notes |
 |---|---|---|
 | fighter | the offline editor as a download | needs a build someone else can open; draft page `fighter.html` (no stage, no offer), its background a live minimap of its own source (`js/minimap.js`) |
+| FM | a game folder: a world, its NPCs and equipment as text files, playable on FM's engine | stage live: the whole game framed from `fm.discoverywritten.com` on `fm.html`, which falls into its calculator layout at that width; no offer yet. FM's own notes are on the `fm/main` branch of the notes repo |
 | artist-lockers | the bot, installed on one server | a monthly price, not a one-off |
 | reservations | one hosted booking page | stage could be a live demo calendar |
 | zero-fall-challenge, bedshock | the Bedrock pack as a download | pay what you want |

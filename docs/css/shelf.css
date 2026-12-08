@@ -11,6 +11,13 @@ body.project .stage iframe {
   border: var(--rule) solid var(--border);
   background: #0b0b0b;
 }
+/* A whole game on the stage. Framed narrow, FM switches to its calculator
+ * layout (screen above, keypad below) and fills whatever height it is given,
+ * so the frame stands upright and stops short of the viewport. */
+body.project .stage.game iframe {
+  aspect-ratio: 3 / 4;
+  max-height: 85vh;
+}
 body.project .stage .drive {
   display: flex;
   margin-top: var(--space-3);
