@@ -26,6 +26,7 @@ body.project.stagecraft { --chip: #241a4d;  --chip-ink: #efe8ff; }
 body.project.storymaps { --chip: #13302b;  --chip-ink: #e6f2dc; }
 body.project.bedshock { --chip: #1d2a1a;  --chip-ink: #e9f5c8; }
 body.project.fighter { --chip: #24252d;  --chip-ink: #e0607e; }
+body.project.fm { --chip: #1f2619;  --chip-ink: #a3ad94; }
 
 /* No album art behind these, and the index keeps the splatter to itself. */
 body.project #bg { background-image: none; }
