@@ -48,8 +48,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true          # not recursive: .you-engine/bin/mount fills its own mount sparsely
+      - name: Fetch the you engine
+        run: git submodule update --init .you-engine    # only this one: .notes is private, and bin/mount fills the engine's own mount
       - run: sudo apt-get install -y -q zsh
       - name: Compose and verify the you wing
         run: tools/you-wing out/you
