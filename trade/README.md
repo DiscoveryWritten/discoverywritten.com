@@ -1,6 +1,6 @@
 # trade
 
-The order lifecycle behind every paid offer. It follows `notes/payments.md`: Stripe hosts the
+The order lifecycle behind every paid offer. It follows `notes/discoverywritten.com/study/payments.md`: Stripe hosts the
 checkout, the station polls Stripe and keeps the working list, and R2 is the mailbox between the
 station and the buyer's browser. Nothing in the cloud holds a Stripe key.
 
