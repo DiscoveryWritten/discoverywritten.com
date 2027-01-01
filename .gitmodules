@@ -4,3 +4,8 @@
 [submodule ".you-engine"]
 	path = .you-engine
 	url = https://github.com/FCCN-ANTIBODY/you.anecdote.channel.git
+[submodule "notes"]
+	path = notes
+	url = https://github.com/DiscoveryWritten/notes
+	branch = discoverywritten.com
+	update = none

@@ -115,7 +115,7 @@ advocates:
           A convention that exists only in a previous page's markup is written down
           somewhere a person can find it before copying the page.
     out-of-scope:
-      - The Jekyll decision itself — gated on notes/abridged-by-us-exhibits.md, hers to make when that inventory is complete.
+      - The Jekyll decision itself — gated on notes/discoverywritten.com/study/abridged-by-us-exhibits.md, hers to make when that inventory is complete.
       - Rewriting already-published pages to prove a point about consistency.
       - Anything that would change how an exhibit looks in order to make it easier to generate.
 
